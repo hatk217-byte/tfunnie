@@ -14,11 +14,11 @@ Route::get('/work', function () {
 });
 
 Route::get('/family', function () {
-    return redirect('/about');
+    return redirect('/about/khanhha');
 });
 
 Route::get('/about', function () {
-    return view('about');
+    return redirect('/about/khanhha');
 });
 
 Route::get('/about/khanhha', function () {
@@ -53,5 +53,5 @@ Route::get('/education', function () {
 });
 
 Route::get('/contact', function () {
-    return redirect('/about');
+    return redirect('/about/khanhha');
 });

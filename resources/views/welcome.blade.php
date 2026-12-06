@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Welcome to KhanhHa — growth marketer, builder, and creator.">
+        <meta name="description" content="TaKhanhHa — Life is better with a little curiosity.">
 
-        <title>KhanhHa — Welcome</title>
+        <title>TaKhanhHa</title>
 
         @fonts
 
@@ -13,8 +13,11 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @endif
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Quicksand:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital,wght@0,400;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
 
             * {
                 box-sizing: border-box;
@@ -22,13 +25,17 @@
                 padding: 0;
             }
 
+            html, body {
+                height: 100%;
+            }
+
             body {
                 margin: 0;
                 padding: 0;
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                background-color: #f7f5f0;
-                color: #1a1a1a;
-                overflow: hidden; /* Lock the viewport completely to prevent any page scrolling */
+                background-color: #08090c;
+                color: #ffffff;
+                overflow: hidden;
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
             }
@@ -38,37 +45,31 @@
                 position: relative;
                 width: 100%;
                 height: 100vh;
-                min-height: 650px;
+                height: 100dvh;
+                min-height: 600px;
                 overflow: hidden;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
-                padding: 32px 64px;
-            }
-
-            @media (max-width: 1024px) {
-                .hero-section {
-                    padding: 24px 32px;
-                }
+                padding: 32px clamp(24px, 5vw, 72px);
             }
 
             @media (max-width: 768px) {
                 .hero-section {
-                    padding: 20px 20px;
-                    height: auto;
-                    min-height: 100vh;
+                    padding: 22px 22px;
+                    min-height: 100svh;
                 }
             }
 
-            /* Background Layers with scale and transitions for smooth parallax */
+            /* Background Image with smooth parallax */
             .parallax-layer {
                 position: absolute;
-                top: -5%;
-                left: -5%;
-                width: 110%;
-                height: 110%;
-                max-width: none; /* Override Tailwind preflight max-width on images */
+                top: -4%;
+                left: -4%;
+                width: 108%;
+                height: 108%;
+                max-width: none;
                 object-fit: cover;
+                object-position: center;
                 pointer-events: none;
                 user-select: none;
                 -webkit-user-drag: none;
@@ -77,30 +78,22 @@
 
             .layer-bg {
                 z-index: 1;
-                animation: scaleUpBg 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            }
-
-            .layer-mg {
-                z-index: 2;
-                animation: scaleUpMg 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            }
-
-            .layer-fg {
-                z-index: 4;
-                animation: scaleUpFg 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                animation: scaleUpBg 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             }
 
             @keyframes scaleUpBg {
-                from { transform: scale(1.12); opacity: 0; }
-                to { transform: scale(1.05); opacity: 1; }
+                from { transform: scale(1.1); opacity: 0; }
+                to { transform: scale(1.04); opacity: 1; }
             }
-            @keyframes scaleUpMg {
-                from { transform: scale(1.15); opacity: 0; }
-                to { transform: scale(1.05); opacity: 1; }
-            }
-            @keyframes scaleUpFg {
-                from { transform: scale(1.18); opacity: 0; }
-                to { transform: scale(1.05); opacity: 1; }
+
+            .hero-scrim {
+                position: absolute;
+                inset: 0;
+                z-index: 2;
+                pointer-events: none;
+                background:
+                    radial-gradient(ellipse 68% 60% at 20% 70%, rgba(5, 6, 9, 0.78) 0%, rgba(5, 6, 9, 0.25) 68%, transparent 100%),
+                    linear-gradient(180deg, rgba(6, 7, 10, 0.58) 0%, rgba(6, 7, 10, 0.14) 36%, rgba(6, 7, 10, 0.68) 100%);
             }
 
             /* Content Overlay */
@@ -108,6 +101,7 @@
                 position: relative;
                 z-index: 10;
                 width: 100%;
+                margin: 0 auto;
                 height: 100%;
                 display: flex;
                 flex-direction: column;
@@ -124,8 +118,8 @@
                 width: 100%;
                 pointer-events: auto;
                 opacity: 0;
-                transform: translateY(-15px);
-                animation: headerReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+                transform: translateY(-10px);
+                animation: headerReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
             }
 
             @keyframes headerReveal {
@@ -133,51 +127,48 @@
             }
 
             .logo {
-                display: flex;
+                display: inline-flex;
                 align-items: center;
-                font-family: 'Outfit', sans-serif;
+                font-family: 'Quicksand', 'Inter', sans-serif;
                 font-weight: 600;
-                font-size: 17px;
-                color: #111111;
+                font-size: 21px;
+                color: #ffffff;
                 text-decoration: none;
-                letter-spacing: -0.02em;
-                transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                letter-spacing: 0.01em;
+                transition: opacity 0.25s ease;
             }
 
-            .logo svg {
-                width: 15px;
-                height: 15px;
-                margin-right: 8px;
-                color: #111111;
-                transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s ease;
-            }
-
-            .logo:hover svg {
-                transform: rotate(90deg);
-                color: #bfa175;
+            .logo:hover {
+                opacity: 0.85;
             }
 
             .nav-links {
                 display: flex;
                 align-items: center;
-                gap: 32px;
+                gap: 28px;
             }
 
-            @media (max-width: 768px) { .nav-links { display: flex; gap: 18px; } }
+            @media (max-width: 768px) {
+                .nav-links {
+                    gap: 20px;
+                }
+            }
 
             .nav-link {
                 text-decoration: none;
-                font-size: 13.5px;
-                color: #333333;
+                font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+                font-size: 11.5px;
+                color: rgba(255, 255, 255, 0.78);
                 font-weight: 500;
-                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
                 position: relative;
                 padding: 4px 0;
-                transition: color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                transition: color 0.25s ease;
             }
 
             .nav-link:hover {
-                color: #000000;
+                color: #ffffff;
             }
 
             .nav-link::after {
@@ -186,11 +177,11 @@
                 bottom: 0;
                 left: 0;
                 width: 100%;
-                height: 1.5px;
-                background-color: #000000;
+                height: 1px;
+                background-color: #ffffff;
                 transform: scaleX(0);
                 transform-origin: right;
-                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             }
 
             .nav-link:hover::after {
@@ -198,246 +189,196 @@
                 transform-origin: left;
             }
 
-            .btn-pill {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: linear-gradient(135deg, #111111 0%, #222222 100%);
-                color: #ffffff;
-                text-decoration: none;
-                border-radius: 9999px;
-                font-size: 13.5px;
-                font-weight: 500;
-                padding: 10px 24px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-                transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                position: relative;
-                overflow: hidden;
-            }
-
-            .btn-pill::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(
-                    90deg,
-                    transparent,
-                    rgba(255, 255, 255, 0.15),
-                    transparent
-                );
-                transition: 0.5s;
-            }
-
-            .btn-pill:hover::before {
-                left: 100%;
-            }
-
-            .btn-pill:hover {
-                background: linear-gradient(135deg, #222222 0%, #333333 100%);
-                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15), 0 0 0 4px rgba(0, 0, 0, 0.03);
-                transform: translateY(-2px);
-            }
-
-            .btn-pill:active {
-                transform: translateY(0);
-            }
-
-            /* Center Hero Fold - Pushed upwards to the sky region */
+            /* Left-aligned Editorial Hero */
             .hero-content {
                 display: flex;
                 flex-direction: column;
-                align-items: center;
-                text-align: center;
-                max-width: 980px;
-                margin: 0 auto auto; /* Aligns hero to the top, allowing space below */
-                padding: 12vh 0 40px; /* Generates beautiful spacing below the header */
+                align-items: flex-start;
+                text-align: left;
+                max-width: 780px;
+                margin: auto 0 11vh;
+                padding: 0;
                 pointer-events: auto;
             }
 
             .hero-title {
-                font-family: 'Instrument Serif', Georgia, serif;
-                font-size: clamp(3.2rem, 7.5vw, 6.2rem);
-                font-weight: 400;
-                color: #111111;
-                line-height: 0.95;
-                margin-bottom: 20px;
-                letter-spacing: -0.02em;
+                font-family: 'Space Grotesk', 'Inter', sans-serif;
+                font-size: clamp(2.75rem, 5.2vw, 4.35rem);
+                font-weight: 500;
+                font-kerning: normal;
+                color: #ffffff;
+                line-height: 1.05;
+                letter-spacing: -0.025em;
+                margin-bottom: 12px;
+                text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
                 opacity: 0;
-                transform: translateY(30px);
-                animation: heroTitleFadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-            }
-
-            @keyframes heroTitleFadeIn {
-                to { opacity: 1; transform: translateY(0); }
+                transform: translateY(20px);
+                animation: heroReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
             }
 
             .hero-subtitle {
-                font-family: 'Outfit', 'Inter', sans-serif;
-                font-size: clamp(0.85rem, 1.2vw, 0.95rem);
-                line-height: 1.6;
-                color: #55554f;
-                max-width: 580px;
-                font-weight: 500;
-                text-transform: uppercase;
-                letter-spacing: 0.2em;
+                font-family: 'Inter', sans-serif;
+                font-size: clamp(0.98rem, 1.3vw, 1.16rem);
+                line-height: 1.55;
+                color: rgba(255, 255, 255, 0.86);
+                font-weight: 400;
+                letter-spacing: -0.005em;
+                text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
                 opacity: 0;
-                transform: translateY(20px);
-                animation: heroSubtitleFadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+                transform: translateY(16px);
+                animation: heroReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
             }
 
-            @keyframes heroSubtitleFadeIn {
-                to { opacity: 0.85; transform: translateY(0); }
+            .hero-links {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                margin-top: 24px;
+                font-family: 'Inter', sans-serif;
+                font-size: 15px;
+                font-weight: 400;
+                opacity: 0;
+                transform: translateY(14px);
+                animation: heroReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+            }
+
+            .hero-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: rgba(255, 255, 255, 0.88);
+                text-decoration: none;
+                transition: color 0.25s ease;
+            }
+
+            .hero-link-label {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+                padding-bottom: 2px;
+                transition: border-color 0.25s ease;
+            }
+
+            .hero-link .arrow {
+                display: inline-block;
+                font-size: 0.9em;
+                color: rgba(255, 255, 255, 0.72);
+                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+            }
+
+            .hero-link:hover {
+                color: #ffffff;
+            }
+
+            .hero-link:hover .hero-link-label {
+                border-bottom-color: #ffffff;
+            }
+
+            .hero-link:hover .arrow {
+                color: #ffffff;
+                transform: translate(2px, -2px);
+            }
+
+            .hero-link-sep {
+                color: rgba(255, 255, 255, 0.42);
+                user-select: none;
+            }
+
+            @keyframes heroReveal {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* Bottom Metadata */
+            .hero-footer {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                pointer-events: auto;
+                opacity: 0;
+                animation: footerReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+            }
+
+            @keyframes footerReveal {
+                to { opacity: 1; }
+            }
+
+            .hero-location {
+                font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 11px;
+                font-weight: 400;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.62);
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            }
+
+            .family-soon-card {
+                color: rgba(255, 255, 255, 0.85);
+                text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
             }
 
             @media (max-width: 480px) {
-                body {
-                    overflow-y: auto;
-                }
-
-                .hero-section {
-                    min-height: 100svh;
-                    overflow: visible;
-                }
-
-                .hero-content {
-                    padding: 10vh 0 28px;
-                }
-
                 .hero-title {
-                    font-size: clamp(2.7rem, 16vw, 4rem);
-                    line-height: 1.02;
-                    margin-bottom: 16px;
+                    font-size: clamp(2.4rem, 12vw, 3.2rem);
                 }
 
                 .hero-subtitle {
-                    display: none;
+                    font-size: 1rem;
                 }
-            }
 
-            /* Luxury Greeting Toast */
-            .greeting-toast {
-                position: fixed;
-                top: 32px;
-                left: 50%;
-                transform: translate(-50%, -40px);
-                z-index: 1000;
-                width: min(420px, calc(100vw - 40px));
-                background: rgba(255, 255, 255, 0.15);
-                backdrop-filter: blur(24px);
-                -webkit-backdrop-filter: blur(24px);
-                border: 1px solid rgba(255, 255, 255, 0.45);
-                border-radius: 20px;
-                padding: 20px 28px;
-                box-shadow: 
-                    0 30px 60px rgba(0, 0, 0, 0.05),
-                    0 4px 20px rgba(0, 0, 0, 0.02),
-                    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-                pointer-events: none;
-                opacity: 0;
-                transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-                display: flex;
-                align-items: center;
-                gap: 20px;
-            }
-
-            .greeting-toast.show {
-                opacity: 1;
-                transform: translate(-50%, 0);
-                pointer-events: auto;
-            }
-
-            .toast-icon {
-                color: #bfa175;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-                animation: spinSlow 12s linear infinite;
-            }
-
-            .toast-icon svg {
-                width: 24px;
-                height: 24px;
-                filter: drop-shadow(0 2px 8px rgba(191, 161, 117, 0.3));
-            }
-
-            @keyframes spinSlow {
-                from { transform: rotate(0deg); }
-                to { transform: rotate(360deg); }
-            }
-
-            .toast-content {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .toast-title {
-                font-family: 'Outfit', sans-serif;
-                font-style: normal;
-                font-size: 15px;
-                font-weight: 500;
-                color: #111111;
-                line-height: 1.3;
-                text-transform: none;
-                letter-spacing: -0.01em;
-            }
-
-            .toast-desc {
-                font-family: 'Inter', sans-serif;
-                font-size: 13px;
-                font-weight: 500;
-                color: #55554f;
-                letter-spacing: -0.01em;
+                .hero-location {
+                    font-size: 10px;
+                    letter-spacing: 0.12em;
+                }
             }
         </style>
         @include('partials.google-analytics')
     </head>
     <body>
         <div class="hero-section">
-            <!-- Layers stacked behind layout (fully non-draggable) -->
-            <img src="https://framerusercontent.com/images/CQolT7pNbKjqpl7iVfUegyYCSEE.jpg?scale-down-to=4096&width=4320&height=2430" class="parallax-layer layer-bg" alt="Tuscany Sky & Mountains" draggable="false">
-            <img src="https://framerusercontent.com/images/WHoMq8xXXy3ogXpDpTqBo3Wth0A.png?width=1920&height=1080" class="parallax-layer layer-mg" alt="Tuscany Villa & Hills" draggable="false">
-            <img src="https://framerusercontent.com/images/XJFnEl7vAfaE6X8jKg1Z1PeitIc.png?width=1920&height=1080" class="parallax-layer layer-fg" alt="Tuscany Vineyards Foreground" draggable="false">
+            <!-- Hero background image -->
+            <img src="https://images.pexels.com/photos/35923550/pexels-photo-35923550.jpeg?cs=srgb&dl=pexels-optical-chemist-340351297-35923550.jpg&fm=jpg" class="parallax-layer layer-bg" alt="Radio City Music Hall neon night marquee" draggable="false">
+            <div class="hero-scrim"></div>
 
             <!-- Content Overlay -->
             <div class="content-container">
                 <!-- Header -->
                 <header class="main-header">
-                    <a href="/" class="logo">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/>
-                        </svg>
-                        KhanhHa
-                    </a>
+                    <a href="/" class="logo">takhanhha</a>
                     <nav class="nav-links">
-                        <a href="/about" class="nav-link">About</a>
-                        <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">Family</a>
+                        <a href="/about" class="nav-link">ABOUT</a>
+                        <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">FAMILY</a>
                     </nav>
-                    <a href="#" class="btn-pill btn-say-hello">Say hello</a>
                 </header>
 
-                <!-- Center Hero -->
+                <!-- Left-aligned Hero -->
                 <div class="hero-content">
-                    <h1 class="hero-title">Glad you're here</h1>
-                    <p class="hero-subtitle">
-                        A website made by TaKhanhHa
-                    </p>
+                    <h1 class="hero-title">TaKhanhHa</h1>
+                    <p class="hero-subtitle">Life is better with a little curiosity.</p>
+                    <div class="hero-links">
+                        <a href="/about/khanhha" class="hero-link">
+                            <span class="hero-link-label">work</span>
+                            <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <span class="hero-link-sep" aria-hidden="true">/</span>
+                        <a href="/about/tfunnie" class="hero-link">
+                            <span class="hero-link-label">life</span>
+                            <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Bottom Right Location -->
+                <footer class="hero-footer">
+                    <p class="hero-location">DANANG - VIETNAM - 2026</p>
+                </footer>
             </div>
         </div>
 
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const bg = document.querySelector('.layer-bg');
-                const mg = document.querySelector('.layer-mg');
-                const fg = document.querySelector('.layer-fg');
 
-                // Smooth mouse move parallax with inertia
+                // Subtle mouse move parallax with inertia
                 let mouseX = 0, mouseY = 0;
                 let targetX = 0, targetY = 0;
 
@@ -450,68 +391,11 @@
                     mouseX += (targetX - mouseX) * 0.08;
                     mouseY += (targetY - mouseY) * 0.08;
 
-                    if (bg) bg.style.transform = `scale(1.05) translate(${mouseX * 6}px, ${mouseY * 6}px)`;
-                    if (mg) mg.style.transform = `scale(1.05) translate(${mouseX * 16}px, ${mouseY * 16}px)`;
-                    if (fg) fg.style.transform = `scale(1.05) translate(${mouseX * 32}px, ${mouseY * 32}px)`;
+                    if (bg) bg.style.transform = `scale(1.04) translate(${mouseX * 8}px, ${mouseY * 8}px)`;
 
                     requestAnimationFrame(updateParallax);
                 }
                 updateParallax();
-
-                // Magnetic interaction for interactive elements (matching gateway page style)
-                const magneticElements = document.querySelectorAll('.logo, .nav-link, .btn-pill');
-                magneticElements.forEach(el => {
-                    el.addEventListener('mousemove', (e) => {
-                        const rect = el.getBoundingClientRect();
-                        const x = e.clientX - rect.left - rect.width / 2;
-                        const y = e.clientY - rect.top - rect.height / 2;
-                        el.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px) scale(1.05)`;
-                    });
-
-                    el.addEventListener('mouseleave', () => {
-                        el.style.transform = '';
-                    });
-                });
-
-                // Say Hello Toast Notification Trigger
-                const sayHelloBtn = document.querySelector('.btn-say-hello');
-                let toastTimeout;
-                
-                if (sayHelloBtn) {
-                    sayHelloBtn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        
-                        // Create toast element if it doesn't exist
-                        let toast = document.querySelector('.greeting-toast');
-                        if (!toast) {
-                            toast = document.createElement('div');
-                            toast.className = 'greeting-toast';
-                            toast.innerHTML = `
-                                <div class="toast-icon">
-                                    <svg viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/>
-                                    </svg>
-                                </div>
-                                <div class="toast-content">
-                                    <h4 class="toast-title">I hope today is kind to you.</h4>
-                                    <p class="toast-desc">Thank you for dropping by my little space.</p>
-                                </div>
-                            `;
-                            document.body.appendChild(toast);
-                        }
-                        
-                        // Show toast
-                        clearTimeout(toastTimeout);
-                        setTimeout(() => {
-                            toast.classList.add('show');
-                        }, 50);
-
-                        // Auto hide after 4 seconds
-                        toastTimeout = setTimeout(() => {
-                            toast.classList.remove('show');
-                        }, 4000);
-                    });
-                }
             });
         </script>
     </body>

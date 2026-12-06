@@ -14,7 +14,7 @@
         @endif
 
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap');
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Quicksand:wght@600&display=swap');
 
             * {
                 box-sizing: border-box;
@@ -84,41 +84,63 @@
             }
 
             .logo {
-                display: flex;
+                display: inline-flex;
                 align-items: center;
-                font-family: 'Inter', sans-serif;
-                font-weight: 500;
-                font-size: 16px;
+                font-family: 'Quicksand', 'Inter', sans-serif;
+                font-weight: 600;
+                font-size: 21px;
                 color: #111111;
                 text-decoration: none;
-                letter-spacing: -0.01em;
+                letter-spacing: 0.01em;
+                transition: opacity 0.25s ease;
             }
 
-            .logo svg {
-                width: 14px;
-                height: 14px;
-                margin-right: 6px;
-                color: #111111;
+            .logo:hover {
+                opacity: 0.8;
             }
 
             .nav-links {
                 display: flex;
                 align-items: center;
-                gap: 32px;
+                gap: 28px;
             }
 
-            @media (max-width: 768px) { .nav-links { display: flex; gap: 18px; } }
+            @media (max-width: 768px) { .nav-links { display: flex; gap: 20px; } }
 
             .nav-link {
                 text-decoration: none;
-                font-size: 14px;
-                color: #333333;
-                font-weight: 400;
-                transition: color 0.2s ease;
+                font-family: 'Inter', sans-serif;
+                font-size: 11.5px;
+                color: rgba(17, 17, 17, 0.72);
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                position: relative;
+                padding: 4px 0;
+                transition: color 0.25s ease;
             }
 
             .nav-link:hover {
                 color: #111111;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 1px;
+                background-color: #111111;
+                transform: scaleX(0);
+                transform-origin: right;
+                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                transform: scaleX(1);
+                transform-origin: left;
             }
 
             .nav-link.active {
@@ -456,17 +478,11 @@
         <main class="page">
             <!-- Header -->
             <header class="main-header">
-                <a href="/" class="logo">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/>
-                    </svg>
-                    KhanhHa
-                </a>
+                <a href="/" class="logo">takhanhha</a>
                 <nav class="nav-links">
-                    <a href="/about" class="nav-link">About</a>
-                    <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">Family</a>
+                    <a href="/about" class="nav-link">ABOUT</a>
+                    <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">FAMILY</a>
                 </nav>
-                <a href="mailto:hatk217@gmail.com" class="btn-pill">Say hello</a>
             </header>
 
             <section class="work-hero-frame">
