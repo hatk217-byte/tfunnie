@@ -1,0 +1,16 @@
+[Unit]
+Description=Tfunnie standalone Nginx
+After=network.target php-fpm.service
+Requires=php-fpm.service
+
+[Service]
+Type=forking
+PIDFile=/run/nginx-tfunnie.pid
+ExecStartPre=/usr/sbin/nginx -t -c /etc/nginx/tfunnie-nginx.conf
+ExecStart=/usr/sbin/nginx -c /etc/nginx/tfunnie-nginx.conf
+ExecReload=/usr/sbin/nginx -s reload -c /etc/nginx/tfunnie-nginx.conf
+ExecStop=/bin/kill -s QUIT $MAINPID
+PrivateTmp=false
+
+[Install]
+WantedBy=multi-user.target

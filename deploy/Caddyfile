@@ -1,0 +1,14 @@
+khanhha.io.vn, www.khanhha.io.vn {
+    reverse_proxy 172.18.0.1:8081
+}
+
+firecrawl.tfunnie.fun {
+    @root path /
+    handle @root {
+        respond "Firecrawl API is running. Use /v1/scrape or /v1/crawl.\n" 200
+    }
+
+    handle {
+        reverse_proxy firecrawl-api-1:3002
+    }
+}
