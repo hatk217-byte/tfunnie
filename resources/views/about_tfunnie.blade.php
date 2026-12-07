@@ -2684,6 +2684,8 @@
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "u guys are gonna see me at the pub way more than at my desk, and stepping outta the house at 10 pm instead of having to be home by 10, well...", img: '/wrap2026/20.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "honoring my ancestors every year. i pray for a lot of things, but what matters most is just wishing them peace.", img: '/wrap2026/21.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "tbh this was the year i traveled the most, waking up in a new hotel every night, and i kinda love this hobby 🌝", img: '/wrap2026/22.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "yep, nothing boosts my mood like watching sports. i look up to them so much, really hoping to see them in person next year (iykyk).", img: '/wrap2026/23.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "using my 'con gái mẹ Thuý' privilege to experience things only she can give. i met real-life superheroes who don't wear capes\n(no pics btw, cuz i never take photos during important moments anyway .-.)", img: '/wrap2026/24.jpg', fit: 'cover' },
                 ];
 
                 const wrapSection = document.getElementById('wrap-2026');
