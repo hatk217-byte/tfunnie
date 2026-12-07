@@ -2689,9 +2689,15 @@
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "my first collab project ever. tbh, this idea came to me while i was driving (always hehe), then i felt this sudden urge to start right away. and luckily, the person i wanted to team up with said yes, such a crazy year.", img: '/wrap2026/25.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "hangout with my boss's wife, yep, i'm just that loved 💕", img: '/wrap2026/26.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "one thing on my wish list was learning the piano to play for the kids, and i acutally did itttt", img: '/wrap2026/27.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "somehow all the friends i made this year are from different countries, so many fun stories to tell", img: '/wrap2026/28.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "my hero", img: '/wrap2026/29.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "got my project to top 1 on gg job postings, plus a few other achievements, yupp. whenever my mood drops, they lift me right back up", img: '/wrap2026/30.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "my first collab project ever. tbh, this idea came to me while i was driving (always hehe), then i felt this sudden urge to start right away. and luckily, the person i wanted to team up with said yes, such a crazy year.", img: '/wrap2026/25.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "hangout with my boss's wife, yep, i'm just that loved 💕", img: '/wrap2026/26.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "one thing on my wish list was learning the piano to play for the kids, and i acutally did itttt", img: '/wrap2026/27.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "somehow all the friends i made this year are from different countries, so many fun stories to tell", img: '/wrap2026/28.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "my hero", img: '/wrap2026/29.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "got my project to top 1 on gg job postings, plus a few other achievements, yupp. whenever my mood drops, they lift me right back up", img: '/wrap2026/30.jpg', fit: 'cover' },
                 ];
 
                 const wrapSection = document.getElementById('wrap-2026');
