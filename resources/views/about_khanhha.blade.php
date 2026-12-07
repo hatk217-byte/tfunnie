@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="KhanhHa - growth marketer, builder, and occasional overthinker based in Da Nang.">
+    <meta name="description" content="KhanhHa — growth marketer, builder, and occasional overthinker based in Da Nang.">
 
     <title>About Khanh Ha</title>
 
@@ -329,6 +329,7 @@
             background: transparent;
         }
 
+        .about-section,
         .edu-section,
         .philosophy-section,
         .testimonials-section,
@@ -336,6 +337,12 @@
             max-width: 1100px;
             margin-left: auto;
             margin-right: auto;
+        }
+
+        .about-section {
+            max-width: none;
+            margin-left: 0;
+            margin-right: 0;
         }
 
         @media (max-width: 768px) {
@@ -367,6 +374,31 @@
                 width: 100%;
             }
 
+            .about-section {
+                min-height: auto;
+                padding: 48px 20px;
+            }
+
+            .about-grid {
+                gap: 32px;
+                padding: 48px 0;
+            }
+
+            .about-copy {
+                justify-self: start;
+                text-align: left;
+            }
+
+            .about-title {
+                font-size: clamp(2rem, 8.5vw, 2.75rem);
+                white-space: normal;
+            }
+
+            .about-text {
+                max-width: 100%;
+                margin-left: 0;
+            }
+
             .hero-desc,
             .hero-meta,
             .meta-row {
@@ -386,6 +418,10 @@
         }
 
         @media (max-width: 420px) {
+            .about-section {
+                padding: 64px 20px 72px;
+            }
+
             .page-inner {
                 width: 100%;
                 max-width: 100%;
@@ -503,27 +539,6 @@
             color: rgba(255, 255, 255, 0.56);
             max-width: 650px;
             margin-bottom: 0;
-        }
-
-        @media (max-width: 768px) {
-            .about-section {
-                padding: 0 20px;
-            }
-
-            .about-grid {
-                gap: 32px;
-                padding: 48px 0;
-            }
-
-            .about-title {
-                font-size: clamp(1.85rem, 7.6vw, 2.65rem);
-                white-space: normal;
-                margin-bottom: 24px;
-            }
-
-            .about-text {
-                max-width: 100%;
-            }
         }
 
         /* ─── 02 · Professional Focus Section ─── */
@@ -664,7 +679,7 @@
             }
 
             .focus-title {
-                font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+                font-size: clamp(2rem, 8.5vw, 2.75rem);
                 margin-bottom: 28px;
             }
 
@@ -734,7 +749,7 @@
             }
 
             .foundations-title {
-                font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+                font-size: clamp(2rem, 8.5vw, 2.75rem);
                 margin-bottom: 24px;
             }
         }
@@ -826,7 +841,7 @@
             }
 
             .ethos-title {
-                font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+                font-size: clamp(2rem, 8.5vw, 2.75rem);
                 margin-bottom: 32px;
             }
         }
@@ -955,7 +970,7 @@
             }
 
             .findme-title {
-                font-size: clamp(1.85rem, 7.6vw, 2.65rem);
+                font-size: clamp(2rem, 8.5vw, 2.75rem);
                 margin-bottom: 28px;
             }
 
@@ -2261,12 +2276,11 @@
                                     </li>
                                     <li class="focus-project-item" data-case="mental-model-ai" role="button"
                                         tabindex="0"
-                                        aria-label="Open case study: AI Decision Support &amp; Cognitive Frameworks">
+                                        aria-label="Open case study: Clearer Thinking for Hard Decisions">
                                         <div class="focus-project-main">
                                             <span class="focus-project-num">02</span>
                                             <span class="focus-project-text">
-                                                <span class="focus-project-name">AI Decision Support &amp; Cognitive
-                                                    Frameworks</span>
+                                                <span class="focus-project-name">Clearer Thinking for Hard Decisions</span>
                                             </span>
                                         </div>
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
@@ -2346,7 +2360,8 @@
                                         </div>
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
                                     </li>
-                                    <li class="focus-project-item" data-case="vietnam-sourcing" role="button" tabindex="0"
+                                    <li class="focus-project-item" data-case="vietnam-sourcing" role="button"
+                                        tabindex="0"
                                         aria-label="Open case study: Tungsten Alloy Parts &amp; Supplier Network">
                                         <div class="focus-project-main">
                                             <span class="focus-project-num">10</span>
@@ -2376,7 +2391,7 @@
                         <div class="foundations-inner">
                             <div class="foundations-copy reveal-on-scroll">
                                 <span class="about-kicker">03 &middot; FOUNDATIONS</span>
-                                <h2 class="foundations-title">Business and technology.</h2>
+                                <h2 class="foundations-title">Business and technology</h2>
                                 <p class="foundations-body">I studied International Business at FPT University, Danang,
                                     Vietnam. I began my career in marketing at a Vietnamese startup, spending two years
                                     in the local market before moving into the Australian startup ecosystem, where my
@@ -2393,7 +2408,7 @@
                         <div class="ethos-inner">
                             <div class="reveal-on-scroll">
                                 <span class="about-kicker">04 &middot; ETHOS</span>
-                                <h2 class="ethos-title">What I stand for.</h2>
+                                <h2 class="ethos-title">What I stand for</h2>
                             </div>
                             <div class="ethos-grid">
                                 <div class="ethos-item reveal-on-scroll">
@@ -2424,7 +2439,7 @@
                         <div class="findme-inner">
                             <div class="reveal-on-scroll">
                                 <span class="about-kicker">05 &middot; ELSEWHERE</span>
-                                <h2 class="findme-title">Find me.</h2>
+                                <h2 class="findme-title">Find me</h2>
                             </div>
                             <div class="findme-grid reveal-on-scroll delay-100">
                                 <a href="https://vsco.co/ranne217" target="_blank" rel="noopener noreferrer"
@@ -2651,7 +2666,7 @@
                         '<strong>Investment data strategy:</strong> Researched the information MoatBrain needs to understand a company, including financial performance, SEC filings, market data, management and governance, insider activity, company updates, and other supporting evidence.',
                         '<strong>Competitor research:</strong> Analysed investment research, thesis tracking, portfolio monitoring, and decision-journal platforms to understand how they work, what data they use, where they are strong, and where MoatBrain could offer a better experience.',
                         '<strong>Data source &amp; integration research:</strong> Evaluated public sources, APIs, and data providers to determine what MoatBrain should build, buy, or integrate, with a focus on data quality, cost, access, and long-term reliability.',
-                        '<strong>AI investment workflow:</strong> Helped structure how AI could support the investment journey - from researching a company and reviewing its financial position to analysing valuation, identifying risks, and challenging an investment thesis.',
+                        '<strong>AI investment workflow:</strong> Helped structure how AI could support the investment journey — from researching a company and reviewing its financial position to analysing valuation, identifying risks, and challenging an investment thesis.',
                         '<strong>Thesis &amp; portfolio monitoring:</strong> Explored how the platform could connect new company events and financial changes back to an investor&rsquo;s original thesis, assumptions, and risks, helping users understand when something important has changed.',
                         '<strong>Product and data roadmap:</strong> Turned research into practical recommendations for what data and capabilities should be prioritised, how they fit into the product workflow, and what should be developed first.'
                     ],
@@ -2704,6 +2719,7 @@
                         '<strong>Technical documentation and development coordination:</strong> Translated QA findings into structured, evidence-based fix briefs, supported by screenshots and reproducible scenarios, enabling developers to address issues without disrupting existing functionality.'
                     ],
                     outcomes: '<p>CineVietnam provides a centralised destination for discovering Vietnamese cinema, connecting audiences with films, filmmakers, industry news and box office performance. Its bilingual approach makes Vietnamese cinema more accessible to both domestic and international audiences.</p><p>From a product perspective, the QA process established a clearer foundation for data integrity, content consistency and platform reliability. Identified issues were translated into actionable development requirements, supporting a more accurate and dependable platform for audiences and industry professionals.</p>',
+                    collaborators: 'QA Testing, Content QA &amp; Fix Briefs'
                     collaborators: 'Data Analysis &amp; Product Marketing'
                 },
                 'vietnam-sourcing': {
