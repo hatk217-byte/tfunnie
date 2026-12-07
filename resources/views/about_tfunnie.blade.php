@@ -1703,6 +1703,18 @@
                     display: none;
                 }
 
+                .wrap-section {
+                    height: auto !important;
+                    min-height: 0 !important;
+                }
+
+                .wrap-sticky {
+                    position: relative !important;
+                    top: auto !important;
+                    height: auto !important;
+                    padding: 48px 0;
+                }
+
                 .wrap-deck-viewport {
                     height: 305px;
                 }
@@ -2882,6 +2894,8 @@
                         const ratio = targetIdx / (WRAP_2026_MONTHS.length - 1);
                         updateWrapStage(targetIdx, ratio);
 
+                        if (window.innerWidth <= 900) return;
+
                         const sectionTop = wrapSection.getBoundingClientRect().top + window.scrollY;
                         const maxTravel = Math.max(1, wrapSection.offsetHeight - window.innerHeight);
                         const targetY = sectionTop + ratio * maxTravel;
@@ -2889,6 +2903,7 @@
                     }
 
                     const syncWrapWithScroll = () => {
+                        if (window.innerWidth <= 900) return;
                         if (isProgrammaticWrapScroll) return;
                         const rect = wrapSection.getBoundingClientRect();
                         const maxTravel = Math.max(1, wrapSection.offsetHeight - window.innerHeight);
