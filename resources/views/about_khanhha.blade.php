@@ -482,6 +482,10 @@
         }
 
         @media (max-width: 900px) {
+            .about-section {
+                padding: 48px 24px 0;
+            }
+
             .about-grid {
                 gap: 40px;
             }

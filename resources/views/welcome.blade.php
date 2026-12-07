@@ -202,9 +202,9 @@
             }
 
             .hero-title {
-                font-family: 'Space Grotesk', 'Inter', sans-serif;
+                font-family: 'Quicksand', 'Inter', sans-serif;
                 font-size: clamp(2.75rem, 5.2vw, 4.35rem);
-                font-weight: 500;
+                font-weight: 600;
                 font-kerning: normal;
                 color: #ffffff;
                 line-height: 1.05;
@@ -342,9 +342,7 @@
             <!-- Content Overlay -->
             <div class="content-container">
                 <!-- Header -->
-                <header class="main-header">
-                    <a href="/" class="logo">takhanhha</a>
-                </header>
+                <header class="main-header"></header>
 
                 <!-- Left-aligned Hero -->
                 <div class="hero-content">

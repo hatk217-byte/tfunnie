@@ -1715,16 +1715,16 @@
                     display: none;
                 }
 
-                .wrap-section {
+                .wrap2026-section {
                     height: auto !important;
                     min-height: 0 !important;
                 }
 
-                .wrap-sticky {
+                .wrap2026-sticky {
                     position: relative !important;
                     top: auto !important;
                     height: auto !important;
-                    padding: 48px 0;
+                    padding: 48px 24px;
                 }
 
                 .wrap-deck-viewport {
@@ -1969,8 +1969,8 @@
                 <header class="main-header">
                     <a href="/" class="logo">takhanhha</a>
                     <nav class="nav-links">
-                        <a href="/about" class="nav-link active">ABOUT</a>
-                        <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">FAMILY</a>
+                        <a href="/about/khanhha" class="nav-link">WORK</a>
+                        <a href="/about/tfunnie" class="nav-link active">LIFE</a>
                     </nav>
                 </header>
 
@@ -2314,7 +2314,7 @@
 
             <footer class="footer-raw-bottom">
                 <div class="footer-left-raw"><span>&copy; 2026 KhanhHa</span><span>&middot;</span><span>Based in Da Nang, Vietnam</span></div>
-                <div class="footer-right-raw"><a href="/about">About</a><a href="#" onclick="showFamilyComingSoon(event)">Family</a></div>
+                <div class="footer-right-raw"><a href="/about/khanhha">Work</a><a href="/about/tfunnie">Life</a></div>
             </footer>
         </main>
         <script>
