@@ -40,9 +40,13 @@ jobs:
             **/.htaccess
             **/index.php
 
-      - name: Clear Laravel route cache on server
+      - name: Clear Laravel route & view cache on server
         run: |
-          curl -s --ftp-pasv --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
-            "ftp://${{ secrets.FTP_SERVER }}/tfunnie/bootstrap/cache/" \
-            -Q "-DELE routes-v7.php" || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "${{ secrets.FTP_USERNAME }}","${{ secrets.FTP_PASSWORD }}" "${{ secrets.FTP_SERVER }}" << 'EOF'
+          set ftp:ssl-allow no
+          rm -f /tfunnie/bootstrap/cache/routes-v7.php
+          mrm /tfunnie/storage/framework/views/*.php
+          bye
+          EOF
 
