@@ -43,7 +43,7 @@ jobs:
       - name: Clear Laravel route & view cache on server
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp -u "${{ secrets.FTP_USERNAME }}","${{ secrets.FTP_PASSWORD }}" "${{ secrets.FTP_SERVER }}" << 'EOF'
+          lftp -u "${{ secrets.FTP_USERNAME }}","${{ secrets.FTP_PASSWORD }}" "${{ secrets.FTP_SERVER }}" << 'EOF' || true
           set ftp:ssl-allow no
           rm -f /tfunnie/bootstrap/cache/routes-v7.php
           mrm /tfunnie/storage/framework/views/*.php
