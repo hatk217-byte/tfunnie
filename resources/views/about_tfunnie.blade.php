@@ -2682,6 +2682,8 @@
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "i like Nghiem Vu Hoang Long aka MCK. music is up to each person's taste, but i just love hearing him talk about his music journey. he has crazy passion even tho he gets mad easily lol, but the way he takes his passion so seriously is really inspiring tbh", img: '/wrap2026/mck.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "what pulled me outta my depression is going back to my dad's hometown", img: '/wrap2026/19.jpg', fit: 'cover' },
                     { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "u guys are gonna see me at the pub way more than at my desk, and stepping outta the house at 10 pm instead of having to be home by 10, well...", img: '/wrap2026/20.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "honoring my ancestors every year. i pray for a lot of things, but what matters most is just wishing them peace.", img: '/wrap2026/21.jpg', fit: 'cover' },
+                    { code: 'DEC', month: 'December', title: 'December', date: 'DEC 2026', note: "tbh this was the year i traveled the most, waking up in a new hotel every night, and i kinda love this hobby 🌝", img: '/wrap2026/22.jpg', fit: 'cover' },
                 ];
 
                 const wrapSection = document.getElementById('wrap-2026');
