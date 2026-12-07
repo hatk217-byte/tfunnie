@@ -1430,18 +1430,30 @@
                 position: absolute;
                 width: clamp(300px, 28vw, 410px);
                 aspect-ratio: 4 / 5;
-                border-radius: 14px;
+                border-radius: 18px;
                 overflow: hidden;
                 background: #0e121a;
-                border: 1px solid rgba(255, 255, 255, 0.14);
-                box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+                border: 1px solid rgba(248, 214, 152, 0.28);
+                box-shadow:
+                    0 32px 80px rgba(0, 0, 0, 0.72),
+                    0 0 48px rgba(240, 195, 126, 0.12),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.16);
                 cursor: pointer;
                 transition:
                     transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                     opacity 0.55s ease,
                     filter 0.55s ease,
-                    border-color 0.35s ease;
+                    border-color 0.35s ease,
+                    box-shadow 0.45s ease;
                 will-change: transform, opacity;
+            }
+
+            .wrap-card:hover {
+                border-color: rgba(248, 214, 152, 0.62);
+                box-shadow:
+                    0 36px 90px rgba(0, 0, 0, 0.78),
+                    0 0 64px rgba(240, 195, 126, 0.22),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.25);
             }
 
             .wrap-card.is-contain {
