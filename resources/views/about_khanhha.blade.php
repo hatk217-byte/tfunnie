@@ -2350,12 +2350,11 @@
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
                                     </li>
                                     <li class="focus-project-item" data-case="cinevietnam" role="button" tabindex="0"
-                                        aria-label="Open case study: Films, Filmmakers and Box Office Platform">
+                                        aria-label="Open case study: Cinema &amp; Box Office Platform">
                                         <div class="focus-project-main">
                                             <span class="focus-project-num">09</span>
                                             <span class="focus-project-text">
-                                                <span class="focus-project-name">Films, Filmmakers and Box Office
-                                                    Platform</span>
+                                                <span class="focus-project-name">Cinema &amp; Box Office Platform</span>
                                             </span>
                                         </div>
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
@@ -2707,7 +2706,7 @@
                 },
                 'cinevietnam': {
                     brand: 'CineVietnam',
-                    title: 'Films, Filmmakers and Box Office Platform',
+                    title: 'Cinema & Box Office Platform',
                     subtitle: 'Vietnamese Cinema Discovery & Box Office Intelligence',
                     metaLabel: 'Role',
                     problem: '<p>Information about Vietnamese cinema remains fragmented across multiple sources, making it difficult for audiences to discover films, explore filmmakers and track box office performance. Incomplete film records, missing visual assets and inconsistent cast information further affect the reliability of available data.</p><p>The goal was to establish a centralised, bilingual platform for Vietnamese cinema, bringing together film discovery, industry profiles and box office intelligence while enabling industry professionals to claim and correct their own records.</p>',
