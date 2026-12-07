@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Trang gia đình của Khánh Hà đang cập nhật.">
 
-        <title>Family — Coming Soon</title>
+        <title>Family - Coming Soon</title>
 
         @fonts
 

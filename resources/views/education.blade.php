@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="KhanhHa — education, university days, and things learned.">
+        <meta name="description" content="KhanhHa - education, university days, and things learned.">
 
-        <title>Education — KhanhHa</title>
+        <title>Education - KhanhHa</title>
 
         @fonts
 

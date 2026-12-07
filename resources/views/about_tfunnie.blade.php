@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="TFUNNIE — A quiet personal space for gentle thoughts, letters to the future, and memories.">
+        <meta name="description" content="TFUNNIE - A quiet personal space for gentle thoughts, letters to the future, and memories.">
 
-        <title>TFUNNIE — About</title>
+        <title>TFUNNIE - About</title>
 
         @fonts
 

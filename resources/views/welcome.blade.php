@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="TaKhanhHa — Life is better with a little curiosity.">
+        <meta name="description" content="TaKhanhHa - Life is better with a little curiosity.">
 
         <title>TaKhanhHa</title>
 

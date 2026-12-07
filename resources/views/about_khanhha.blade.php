@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="KhanhHa — growth marketer, builder, and occasional overthinker based in Da Nang.">
+    <meta name="description" content="KhanhHa - growth marketer, builder, and occasional overthinker based in Da Nang.">
 
     <title>About Khanh Ha</title>
 
@@ -2651,7 +2651,7 @@
                         '<strong>Investment data strategy:</strong> Researched the information MoatBrain needs to understand a company, including financial performance, SEC filings, market data, management and governance, insider activity, company updates, and other supporting evidence.',
                         '<strong>Competitor research:</strong> Analysed investment research, thesis tracking, portfolio monitoring, and decision-journal platforms to understand how they work, what data they use, where they are strong, and where MoatBrain could offer a better experience.',
                         '<strong>Data source &amp; integration research:</strong> Evaluated public sources, APIs, and data providers to determine what MoatBrain should build, buy, or integrate, with a focus on data quality, cost, access, and long-term reliability.',
-                        '<strong>AI investment workflow:</strong> Helped structure how AI could support the investment journey — from researching a company and reviewing its financial position to analysing valuation, identifying risks, and challenging an investment thesis.',
+                        '<strong>AI investment workflow:</strong> Helped structure how AI could support the investment journey - from researching a company and reviewing its financial position to analysing valuation, identifying risks, and challenging an investment thesis.',
                         '<strong>Thesis &amp; portfolio monitoring:</strong> Explored how the platform could connect new company events and financial changes back to an investor&rsquo;s original thesis, assumptions, and risks, helping users understand when something important has changed.',
                         '<strong>Product and data roadmap:</strong> Turned research into practical recommendations for what data and capabilities should be prioritised, how they fit into the product workflow, and what should be developed first.'
                     ],

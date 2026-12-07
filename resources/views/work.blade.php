@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="KhanhHa — selected digital works, coding, and system design.">
+        <meta name="description" content="KhanhHa - selected digital works, coding, and system design.">
 
-        <title>Works — KhanhHa</title>
+        <title>Works - KhanhHa</title>
 
         @fonts
 
