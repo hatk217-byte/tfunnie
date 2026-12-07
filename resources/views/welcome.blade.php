@@ -344,10 +344,6 @@
                 <!-- Header -->
                 <header class="main-header">
                     <a href="/" class="logo">takhanhha</a>
-                    <nav class="nav-links">
-                        <a href="/about" class="nav-link">ABOUT</a>
-                        <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">FAMILY</a>
-                    </nav>
                 </header>
 
                 <!-- Left-aligned Hero -->

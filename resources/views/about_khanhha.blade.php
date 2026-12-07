@@ -2220,8 +2220,8 @@
                     <header class="main-header">
                         <a href="/" class="logo">takhanhha</a>
                         <nav class="nav-links">
-                            <a href="/about" class="nav-link active">ABOUT</a>
-                            <a href="#" class="nav-link" onclick="showFamilyComingSoon(event)">FAMILY</a>
+                            <a href="/about/khanhha" class="nav-link active">WORK</a>
+                            <a href="/about/tfunnie" class="nav-link">LIFE</a>
                         </nav>
                     </header>
 
