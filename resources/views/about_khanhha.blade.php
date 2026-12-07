@@ -2275,12 +2275,12 @@
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
                                     </li>
                                     <li class="focus-project-item" data-case="mental-model-ai" role="button"
-                                        tabindex="0"
-                                        aria-label="Open case study: Clearer Thinking for Hard Decisions">
+                                        tabindex="0" aria-label="Open case study: Clearer Thinking for Hard Decisions">
                                         <div class="focus-project-main">
                                             <span class="focus-project-num">02</span>
                                             <span class="focus-project-text">
-                                                <span class="focus-project-name">Clearer Thinking for Hard Decisions</span>
+                                                <span class="focus-project-name">Clearer Thinking for Hard
+                                                    Decisions</span>
                                             </span>
                                         </div>
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
@@ -2719,7 +2719,6 @@
                         '<strong>Technical documentation and development coordination:</strong> Translated QA findings into structured, evidence-based fix briefs, supported by screenshots and reproducible scenarios, enabling developers to address issues without disrupting existing functionality.'
                     ],
                     outcomes: '<p>CineVietnam provides a centralised destination for discovering Vietnamese cinema, connecting audiences with films, filmmakers, industry news and box office performance. Its bilingual approach makes Vietnamese cinema more accessible to both domestic and international audiences.</p><p>From a product perspective, the QA process established a clearer foundation for data integrity, content consistency and platform reliability. Identified issues were translated into actionable development requirements, supporting a more accurate and dependable platform for audiences and industry professionals.</p>',
-                    collaborators: 'QA Testing, Content QA &amp; Fix Briefs'
                     collaborators: 'Data Analysis &amp; Product Marketing'
                 },
                 'vietnam-sourcing': {
