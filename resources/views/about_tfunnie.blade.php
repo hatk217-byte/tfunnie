@@ -2934,7 +2934,7 @@
                 const computeTargetLumen = () => {
                     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
                     const raw = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-                    targetLumen = raw * raw * (3 - 2 * raw);
+                    targetLumen = Math.min(1, Math.pow(raw, 0.65));
                 };
                 computeTargetLumen();
                 currentLumen = targetLumen;
