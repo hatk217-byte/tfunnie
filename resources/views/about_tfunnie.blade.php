@@ -1417,7 +1417,7 @@
             /* Center 3D Tilted Stacked Deck */
             .wrap-deck-viewport {
                 position: relative;
-                height: clamp(320px, 42vw, 430px);
+                height: clamp(400px, 52vh, 540px);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -1428,7 +1428,7 @@
 
             .wrap-card {
                 position: absolute;
-                width: clamp(220px, 24vw, 300px);
+                width: clamp(300px, 28vw, 410px);
                 aspect-ratio: 4 / 5;
                 border-radius: 14px;
                 overflow: hidden;
@@ -2091,6 +2091,60 @@
                     <div class="friend-marquee-track">
                         <div class="friend-marquee-group">
                             <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/thanh_tinh.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c1.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c2.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c3.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c4.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c5.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c6.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c7.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c8.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c9.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c10.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c11.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c13.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c14.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c15.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c16.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c17.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c18.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c19.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c20.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c13.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c14.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c15.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c16.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c17.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c18.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c19.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c20.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c1.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c2.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c3.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c4.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c5.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c6.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c7.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c8.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c9.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c10.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c11.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c13.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c14.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c15.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c16.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c17.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c18.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c19.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c20.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c13.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c14.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c15.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c16.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c17.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c18.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c19.jpg" alt="Friend photo"></div></div>
+                            <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/c20.jpg" alt="Friend photo"></div></div>
                             <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/ich_hai.jpg" alt="Friend photo"></div></div>
                             <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/hoang_nam.jpg" alt="Friend photo"></div></div>
                             <div class="friend-orbit-card"><div class="friend-face-placeholder has-photo"><img src="/constellation/01.jpg" alt="Friend photo"></div></div>
@@ -2911,11 +2965,7 @@
                         const progress = scrolled / maxTravel;
                         const nextIndex = Math.round(progress * (WRAP_2026_MONTHS.length - 1));
                         if (nextIndex !== activeWrapIndex) {
-                            wrapInfo?.classList.add('is-swapping');
-                            requestAnimationFrame(() => {
-                                updateWrapStage(nextIndex, progress);
-                                setTimeout(() => wrapInfo?.classList.remove('is-swapping'), 120);
-                            });
+                            updateWrapStage(nextIndex, progress);
                         } else if (wrapProgressFill) {
                             const pct = Math.max(8.33, progress * 100);
                             wrapProgressFill.style.width = `${pct.toFixed(2)}%`;
