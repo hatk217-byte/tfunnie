@@ -826,7 +826,8 @@
             }
 
             .friend-marquee {
-                width: 100%;
+                width: min(100%, 1100px);
+                margin: 0 auto;
                 overflow: hidden;
                 padding: 16px 0 28px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -1370,7 +1371,7 @@
                 font-family: 'JetBrains Mono', monospace;
                 font-size: 10px;
                 letter-spacing: 0.16em;
-                color: rgba(255, 255, 255, 0.34);
+                color: transparent;
                 transition: color 0.25s ease, transform 0.25s ease;
             }
 
@@ -2889,17 +2890,17 @@
                                 return;
                             }
 
-                            const xStep = isMobile ? 28 : 48;
-                            const yStep = isMobile ? -10 : -18;
-                            const zStep = isMobile ? 65 : 95;
+                            const xStep = isMobile ? 34 : 62;
+                            const yStep = isMobile ? -14 : -26;
+                            const zStep = isMobile ? 60 : 85;
                             const scale = Math.max(0.66, 1 - absDelta * 0.085);
-                            const rotateY = isMobile ? -8 : -14;
+                            const rotateZ = -2 + delta * 0.8;
 
                             card.style.zIndex = String(30 - absDelta);
-                            card.style.opacity = String(Math.max(0.14, 1 - absDelta * 0.23));
+                            card.style.opacity = String(Math.max(0.14, 1 - absDelta * 0.22));
                             card.style.filter = `brightness(${Math.max(0.32, 1 - absDelta * 0.22)})`;
                             card.style.pointerEvents = absDelta <= 3 ? 'auto' : 'none';
-                            card.style.transform = `translate3d(${delta * xStep}px, ${delta * yStep}px, ${-absDelta * zStep}px) rotateY(${rotateY}deg) scale(${scale})`;
+                            card.style.transform = `translate3d(${delta * xStep}px, ${delta * yStep}px, ${-absDelta * zStep}px) rotate(${rotateZ}deg) scale(${scale})`;
                         });
 
                         const current = WRAP_2026_MONTHS[activeWrapIndex];
