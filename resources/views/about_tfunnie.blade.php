@@ -1324,6 +1324,7 @@
                 justify-content: space-between;
                 gap: 20px;
                 flex-wrap: wrap;
+                margin-bottom: clamp(44px, 6vh, 72px);
             }
 
             .wrap2026-top .section-kicker {
@@ -1351,11 +1352,16 @@
 
             /* Left Vertical Timeline Ruler */
             .wrap-ruler {
+                position: relative;
                 display: flex;
                 flex-direction: column;
                 gap: 3px;
-                padding: 8px 0;
-                border-left: 1px solid rgba(255, 255, 255, 0.14);
+                padding: 36px 0;
+                max-height: 300px;
+                overflow: hidden;
+                -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+                mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+                border-left: 1px solid rgba(255, 255, 255, 0.24);
             }
 
             .wrap-month-tick {
@@ -1365,7 +1371,9 @@
                 gap: 10px;
                 background: transparent;
                 border: none;
-                padding: 4px 0 4px 14px;
+                padding: 0 0 0 14px;
+                height: 10px;
+                line-height: 10px;
                 cursor: pointer;
                 text-align: left;
                 font-family: 'JetBrains Mono', monospace;
@@ -1378,24 +1386,33 @@
             .wrap-month-tick::before {
                 content: '';
                 position: absolute;
-                left: -1px;
-                width: 8px;
+                left: -4px;
+                width: 7px;
                 height: 1px;
-                background: rgba(255, 255, 255, 0.22);
-                transition: width 0.25s ease, background-color 0.25s ease;
+                background: rgba(255, 255, 255, 0.3);
+                transition: width 0.25s ease, left 0.25s ease, background-color 0.25s ease;
+            }
+
+            .wrap-month-tick:nth-child(5n + 1)::before {
+                left: -7px;
+                width: 13px;
+                background: rgba(255, 255, 255, 0.55);
             }
 
             .wrap-month-tick:hover {
-                color: rgba(255, 255, 255, 0.8);
+                color: rgba(255, 255, 255, 0.85);
             }
 
             .wrap-month-tick.is-active {
                 color: #f0c37e;
-                font-weight: 500;
+                font-size: 13px;
+                font-weight: 600;
             }
 
             .wrap-month-tick.is-active::before {
-                width: 14px;
+                left: -9px;
+                width: 18px;
+                height: 2px;
                 background: #f0c37e;
             }
 
@@ -2890,11 +2907,11 @@
                                 return;
                             }
 
-                            const xStep = isMobile ? 34 : 62;
-                            const yStep = isMobile ? -14 : -26;
-                            const zStep = isMobile ? 60 : 85;
-                            const scale = Math.max(0.66, 1 - absDelta * 0.085);
-                            const rotateZ = -2 + delta * 0.8;
+                            const xStep = isMobile ? 36 : 74;
+                            const yStep = isMobile ? -15 : -30;
+                            const zStep = isMobile ? 60 : 90;
+                            const scale = Math.max(0.64, 1 - absDelta * 0.085);
+                            const rotateZ = 0;
 
                             card.style.zIndex = String(30 - absDelta);
                             card.style.opacity = String(Math.max(0.14, 1 - absDelta * 0.22));
@@ -2909,6 +2926,14 @@
                         tickButtons.forEach((btn, i) => {
                             btn.classList.toggle('is-active', i === activeWrapIndex);
                         });
+
+                        const activeBtn = tickButtons[activeWrapIndex];
+                        if (activeBtn && wrapRuler) {
+                            wrapRuler.scrollTo({
+                                top: activeBtn.offsetTop - wrapRuler.clientHeight / 2 + activeBtn.clientHeight / 2,
+                                behavior: 'smooth'
+                            });
+                        }
                         if (wrapInfoTitle) wrapInfoTitle.textContent = `Moment ${numLabel}`;
                         if (wrapInfoDate) wrapInfoDate.textContent = `2026 ARCHIVE · ${numLabel} / ${pad2(totalMoments)}`;
                         if (wrapInfoNote) {
