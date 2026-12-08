@@ -33,6 +33,7 @@ Route::get('/about/tfunnie', function () {
     return view('about_tfunnie', compact('content'));
 });
 
+
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('login');
 Route::post('/admin/login', [AdminAuthController::class, 'store'])->name('admin.login.store');
 
