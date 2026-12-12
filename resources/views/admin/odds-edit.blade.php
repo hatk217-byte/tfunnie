@@ -286,7 +286,7 @@ document.getElementById('odds-upload-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = 'Uploading...'; }
 
-    const canvas = cropper.getCroppedCanvas({ width: 1920, height: 1080 });
+    const canvas = cropper.getCroppedCanvas({ width: 2560, height: 1440 });
     canvas.toBlob((blob) => {
         if (!blob) { e.target.submit(); return; }
         const origName = fileInput.files?.[0]?.name || 'odds.jpg';
