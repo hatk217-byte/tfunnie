@@ -77,8 +77,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/admin/odds', function (\Illuminate\Http\Request $request) {
         $request->validate([
-            'photos' => ['required', 'array', 'min:1'],
-            'photos.*' => ['required', 'image', 'max:12288'],
+            'desktop_photo' => ['required', 'image', 'max:12288'],
+            'mobile_photo' => ['required', 'image', 'max:12288'],
         ]);
 
         $dir = storage_path('app/public/odds-media');
@@ -89,23 +89,27 @@ Route::middleware('auth')->group(function () {
         $record = SiteContent::where('slug', 'tfunnie-odds')->first();
         $photos = $record?->payload['photos'] ?? [];
 
-        foreach ($request->file('photos') as $file) {
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-            $filename = date('YmdHis') . '_' . \Illuminate\Support\Str::random(6) . '.' . $ext;
-            $file->move($dir, $filename);
-            $photos[] = [
-                'id' => \Illuminate\Support\Str::uuid()->toString(),
-                'path' => '/odds-media/' . $filename,
-                'uploaded_at' => now()->format('M d, Y H:i'),
-            ];
-        }
+        $stamp = date('YmdHis') . '_' . \Illuminate\Support\Str::random(6);
+        $desktopFile = $request->file('desktop_photo');
+        $mobileFile = $request->file('mobile_photo');
+        $desktopName = $stamp . '_desktop.jpg';
+        $mobileName = $stamp . '_mobile.jpg';
+        $desktopFile->move($dir, $desktopName);
+        $mobileFile->move($dir, $mobileName);
+
+        $photos[] = [
+            'id' => \Illuminate\Support\Str::uuid()->toString(),
+            'path' => '/odds-media/' . $desktopName,
+            'mobile_path' => '/odds-media/' . $mobileName,
+            'uploaded_at' => now()->format('M d, Y H:i'),
+        ];
 
         SiteContent::updateOrCreate(
             ['slug' => 'tfunnie-odds'],
             ['title' => 'TFUNNIE Odds', 'payload' => ['photos' => $photos]]
         );
 
-        return redirect()->route('admin.odds.edit')->with('status', 'Uploaded successfully.');
+        return redirect()->route('admin.odds.edit')->with('status', 'Uploaded both Mobile (9:16) and Desktop (16:9) crops successfully.');
     })->name('admin.odds.store');
 
     Route::post('/admin/odds/delete', function (\Illuminate\Http\Request $request) {
@@ -116,10 +120,13 @@ Route::middleware('auth')->group(function () {
         $remaining = [];
         foreach ($photos as $photo) {
             if (($photo['id'] ?? null) === $id) {
-                $safe = basename($photo['path'] ?? '');
-                foreach ([storage_path('app/public/odds-media/' . $safe), public_path('odds-media/' . $safe)] as $fullPath) {
-                    if (is_file($fullPath)) {
-                        @unlink($fullPath);
+                foreach ([$photo['path'] ?? '', $photo['mobile_path'] ?? ''] as $relPath) {
+                    if (!$relPath) continue;
+                    $safe = basename($relPath);
+                    foreach ([storage_path('app/public/odds-media/' . $safe), public_path('odds-media/' . $safe)] as $fullPath) {
+                        if (is_file($fullPath)) {
+                            @unlink($fullPath);
+                        }
                     }
                 }
                 continue;

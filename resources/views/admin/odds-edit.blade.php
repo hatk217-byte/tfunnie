@@ -210,18 +210,23 @@
     @endif
 
     <div class="panel">
-        <h2>Upload photo (16:9 full-screen crop)</h2>
+        <h2>Upload photo (Step 1: Mobile 9:16 &rarr; Step 2: Desktop 16:9)</h2>
         <form id="odds-upload-form" method="POST" action="{{ route('admin.odds.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="upload-row">
-                <input id="odds-file-input" type="file" name="photos[]" accept="image/*" required>
-                <button id="odds-upload-btn" class="btn" type="submit">Crop &amp; Upload</button>
+                <input id="odds-file-input" type="file" accept="image/*" required>
+                <button id="odds-next-btn" class="btn secondary" type="button" style="display:none;">Next: Crop Desktop (16:9) &rarr;</button>
+                <button id="odds-back-btn" class="btn secondary" type="button" style="display:none;">&larr; Back to Mobile</button>
+                <button id="odds-upload-btn" class="btn" type="submit" style="display:none;">Upload Both</button>
             </div>
+            <input type="file" id="mobile-photo-field" name="mobile_photo" style="display:none;">
+            <input type="file" id="desktop-photo-field" name="desktop_photo" style="display:none;">
             <div class="crop-wrap" id="crop-wrap">
+                <p class="crop-hint" id="crop-step-label" style="margin:0 0 10px; font-weight:600; color:#221d18;">Step 1 / 2: Crop for Mobile (9:16)</p>
                 <div class="crop-box">
                     <img id="crop-image" src="" alt="Crop preview">
                 </div>
-                <p class="crop-hint">Drag or scroll to adjust inside the fixed 16:9 frame (1920 &times; 1080).</p>
+                <p class="crop-hint">Drag or scroll to adjust inside the fixed frame.</p>
             </div>
         </form>
     </div>
@@ -254,24 +259,22 @@
 <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 <script>
 let cropper = null;
+let mobileBlob = null;
+let currentObjUrl = null;
 const fileInput = document.getElementById('odds-file-input');
 const cropWrap = document.getElementById('crop-wrap');
 const cropImg = document.getElementById('crop-image');
+const stepLabel = document.getElementById('crop-step-label');
+const nextBtn = document.getElementById('odds-next-btn');
+const backBtn = document.getElementById('odds-back-btn');
 const uploadBtn = document.getElementById('odds-upload-btn');
+const mobileField = document.getElementById('mobile-photo-field');
+const desktopField = document.getElementById('desktop-photo-field');
 
-fileInput?.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file) {
-        cropWrap?.classList.remove('is-active');
-        if (cropper) { cropper.destroy(); cropper = null; }
-        return;
-    }
-    const url = URL.createObjectURL(file);
-    cropImg.src = url;
-    cropWrap?.classList.add('is-active');
+function initCropper(ratio) {
     if (cropper) cropper.destroy();
     cropper = new Cropper(cropImg, {
-        aspectRatio: 16 / 9,
+        aspectRatio: ratio,
         viewMode: 1,
         dragMode: 'move',
         autoCropArea: 1,
@@ -279,21 +282,72 @@ fileInput?.addEventListener('change', () => {
         cropBoxMovable: false,
         background: false,
     });
+}
+
+function showMobileStep() {
+    stepLabel.textContent = 'Step 1 / 2: Crop for Mobile (9:16)';
+    nextBtn.style.display = 'inline-flex';
+    backBtn.style.display = 'none';
+    uploadBtn.style.display = 'none';
+    initCropper(9 / 16);
+}
+
+function showDesktopStep() {
+    stepLabel.textContent = 'Step 2 / 2: Crop for Desktop (16:9)';
+    nextBtn.style.display = 'none';
+    backBtn.style.display = 'inline-flex';
+    uploadBtn.style.display = 'inline-flex';
+    initCropper(16 / 9);
+}
+
+fileInput?.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    mobileBlob = null;
+    if (!file) {
+        cropWrap?.classList.remove('is-active');
+        nextBtn.style.display = 'none';
+        backBtn.style.display = 'none';
+        uploadBtn.style.display = 'none';
+        if (cropper) { cropper.destroy(); cropper = null; }
+        return;
+    }
+    if (currentObjUrl) URL.revokeObjectURL(currentObjUrl);
+    currentObjUrl = URL.createObjectURL(file);
+    cropImg.src = currentObjUrl;
+    cropWrap?.classList.add('is-active');
+    showMobileStep();
+});
+
+nextBtn?.addEventListener('click', () => {
+    if (!cropper) return;
+    nextBtn.disabled = true;
+    cropper.getCroppedCanvas({ width: 1080, height: 1920 }).toBlob((blob) => {
+        mobileBlob = blob;
+        nextBtn.disabled = false;
+        showDesktopStep();
+    }, 'image/jpeg', 0.9);
+});
+
+backBtn?.addEventListener('click', () => {
+    showMobileStep();
 });
 
 document.getElementById('odds-upload-form')?.addEventListener('submit', (e) => {
-    if (!cropper) return;
     e.preventDefault();
-    if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = 'Uploading...'; }
+    if (!cropper || !mobileBlob) return;
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = 'Uploading...';
 
-    const canvas = cropper.getCroppedCanvas({ width: 2560, height: 1440 });
-    canvas.toBlob((blob) => {
-        if (!blob) { e.target.submit(); return; }
-        const origName = fileInput.files?.[0]?.name || 'odds.jpg';
-        const name = origName.replace(/\.[^.]+$/, '') + '.jpg';
-        const dt = new DataTransfer();
-        dt.items.add(new File([blob], name, { type: 'image/jpeg' }));
-        fileInput.files = dt.files;
+    cropper.getCroppedCanvas({ width: 2560, height: 1440 }).toBlob((desktopBlob) => {
+        if (!desktopBlob) return;
+        const dtMobile = new DataTransfer();
+        dtMobile.items.add(new File([mobileBlob], 'mobile.jpg', { type: 'image/jpeg' }));
+        mobileField.files = dtMobile.files;
+
+        const dtDesktop = new DataTransfer();
+        dtDesktop.items.add(new File([desktopBlob], 'desktop.jpg', { type: 'image/jpeg' }));
+        desktopField.files = dtDesktop.files;
+
         e.target.submit();
     }, 'image/jpeg', 0.9);
 });

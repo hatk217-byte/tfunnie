@@ -139,7 +139,12 @@
         @if (!empty($photos))
             @foreach ($photos as $index => $photo)
                 <section class="odds-slide {{ $index === 0 ? 'is-active' : '' }}">
-                    <img src="{{ $photo['path'] }}" alt="">
+                    <picture>
+                        @if (!empty($photo['mobile_path']))
+                            <source media="(max-width: 768px)" srcset="{{ $photo['mobile_path'] }}">
+                        @endif
+                        <img src="{{ $photo['path'] }}" alt="">
+                    </picture>
                 </section>
             @endforeach
         @else
