@@ -20,6 +20,23 @@ Route::get('/odds', function () {
     return view('odds', compact('photos'));
 });
 
+Route::get('/odds-media/{filename}', function (string $filename) {
+    $safe = basename($filename);
+    $candidates = [
+        storage_path('app/public/odds-media/' . $safe),
+        public_path('odds-media/' . $safe),
+    ];
+    if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+        $candidates[] = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/odds-media/' . $safe;
+    }
+    foreach ($candidates as $path) {
+        if (is_file($path)) {
+            return response()->file($path);
+        }
+    }
+    abort(404);
+});
+
 Route::get('/family', function () {
     return redirect('/about/khanhha');
 });
@@ -64,8 +81,7 @@ Route::middleware('auth')->group(function () {
             'photos.*' => ['required', 'image', 'max:12288'],
         ]);
 
-        $docRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : public_path();
-        $dir = $docRoot . '/odds-media';
+        $dir = storage_path('app/public/odds-media');
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
@@ -97,13 +113,14 @@ Route::middleware('auth')->group(function () {
         $record = SiteContent::where('slug', 'tfunnie-odds')->first();
         $photos = $record?->payload['photos'] ?? [];
 
-        $docRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : public_path();
         $remaining = [];
         foreach ($photos as $photo) {
             if (($photo['id'] ?? null) === $id) {
-                $fullPath = $docRoot . '/' . ltrim($photo['path'] ?? '', '/');
-                if (is_file($fullPath)) {
-                    @unlink($fullPath);
+                $safe = basename($photo['path'] ?? '');
+                foreach ([storage_path('app/public/odds-media/' . $safe), public_path('odds-media/' . $safe)] as $fullPath) {
+                    if (is_file($fullPath)) {
+                        @unlink($fullPath);
+                    }
                 }
                 continue;
             }
