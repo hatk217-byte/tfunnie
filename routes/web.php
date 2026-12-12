@@ -64,7 +64,8 @@ Route::middleware('auth')->group(function () {
             'photos.*' => ['required', 'image', 'max:12288'],
         ]);
 
-        $dir = public_path('odds-media');
+        $docRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : public_path();
+        $dir = $docRoot . '/odds-media';
         if (!is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
@@ -96,10 +97,11 @@ Route::middleware('auth')->group(function () {
         $record = SiteContent::where('slug', 'tfunnie-odds')->first();
         $photos = $record?->payload['photos'] ?? [];
 
+        $docRoot = !empty($_SERVER['DOCUMENT_ROOT']) ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') : public_path();
         $remaining = [];
         foreach ($photos as $photo) {
             if (($photo['id'] ?? null) === $id) {
-                $fullPath = public_path(ltrim($photo['path'] ?? '', '/'));
+                $fullPath = $docRoot . '/' . ltrim($photo['path'] ?? '', '/');
                 if (is_file($fullPath)) {
                     @unlink($fullPath);
                 }
