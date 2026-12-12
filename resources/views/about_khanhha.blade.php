@@ -2226,6 +2226,7 @@
                         <nav class="nav-links">
                             <a href="/about/khanhha" class="nav-link active">WORK</a>
                             <a href="/about/tfunnie" class="nav-link">LIFE</a>
+                            <a href="/odds" class="nav-link">ODDS</a>
                         </nav>
                     </header>
 

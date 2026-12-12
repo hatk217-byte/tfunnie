@@ -82,6 +82,7 @@
             <p>Search the names, jump to one entry, and edit only the content you need.</p>
         </div>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <a class="btn secondary" href="{{ route('admin.odds.edit') }}">Manage Odds</a>
             <a class="btn secondary" href="/about/tfunnie" target="_blank" rel="noreferrer">Open page</a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf

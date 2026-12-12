@@ -13,6 +13,13 @@ Route::get('/work', function () {
     return view('work');
 });
 
+Route::get('/odds', function () {
+    $record = SiteContent::where('slug', 'tfunnie-odds')->first();
+    $photos = $record?->payload['photos'] ?? [];
+
+    return view('odds', compact('photos'));
+});
+
 Route::get('/family', function () {
     return redirect('/about/khanhha');
 });
@@ -43,6 +50,71 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/tfunnie', [TfunnieContentController::class, 'edit'])->name('admin.tfunnie.edit');
     Route::post('/admin/tfunnie', [TfunnieContentController::class, 'update'])->name('admin.tfunnie.update');
     Route::post('/admin/tfunnie/delete-letter', [TfunnieContentController::class, 'destroyLetter'])->name('admin.tfunnie.delete-letter');
+
+    Route::get('/admin/odds', function () {
+        $record = SiteContent::where('slug', 'tfunnie-odds')->first();
+        $photos = $record?->payload['photos'] ?? [];
+
+        return view('admin.odds-edit', compact('photos'));
+    })->name('admin.odds.edit');
+
+    Route::post('/admin/odds', function (\Illuminate\Http\Request $request) {
+        $request->validate([
+            'photos' => ['required', 'array', 'min:1'],
+            'photos.*' => ['required', 'image', 'max:12288'],
+        ]);
+
+        $dir = public_path('odds-media');
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        $record = SiteContent::where('slug', 'tfunnie-odds')->first();
+        $photos = $record?->payload['photos'] ?? [];
+
+        foreach ($request->file('photos') as $file) {
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $filename = date('YmdHis') . '_' . \Illuminate\Support\Str::random(6) . '.' . $ext;
+            $file->move($dir, $filename);
+            $photos[] = [
+                'id' => \Illuminate\Support\Str::uuid()->toString(),
+                'path' => '/odds-media/' . $filename,
+                'uploaded_at' => now()->format('M d, Y H:i'),
+            ];
+        }
+
+        SiteContent::updateOrCreate(
+            ['slug' => 'tfunnie-odds'],
+            ['title' => 'TFUNNIE Odds', 'payload' => ['photos' => $photos]]
+        );
+
+        return redirect()->route('admin.odds.edit')->with('status', 'Uploaded successfully.');
+    })->name('admin.odds.store');
+
+    Route::post('/admin/odds/delete', function (\Illuminate\Http\Request $request) {
+        $id = $request->input('id');
+        $record = SiteContent::where('slug', 'tfunnie-odds')->first();
+        $photos = $record?->payload['photos'] ?? [];
+
+        $remaining = [];
+        foreach ($photos as $photo) {
+            if (($photo['id'] ?? null) === $id) {
+                $fullPath = public_path(ltrim($photo['path'] ?? '', '/'));
+                if (is_file($fullPath)) {
+                    @unlink($fullPath);
+                }
+                continue;
+            }
+            $remaining[] = $photo;
+        }
+
+        SiteContent::updateOrCreate(
+            ['slug' => 'tfunnie-odds'],
+            ['title' => 'TFUNNIE Odds', 'payload' => ['photos' => $remaining]]
+        );
+
+        return redirect()->route('admin.odds.edit')->with('status', 'Photo deleted.');
+    })->name('admin.odds.destroy');
 });
 
 Route::get('/homie', function () {

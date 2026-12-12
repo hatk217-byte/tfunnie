@@ -358,6 +358,11 @@
                             <span class="hero-link-label">life</span>
                             <span class="arrow" aria-hidden="true">&#8599;&#xFE0E;</span>
                         </a>
+                        <span class="hero-link-sep" aria-hidden="true">/</span>
+                        <a href="/odds" class="hero-link">
+                            <span class="hero-link-label">odds</span>
+                            <span class="arrow" aria-hidden="true">&#8599;&#xFE0E;</span>
+                        </a>
                     </div>
                 </div>
 

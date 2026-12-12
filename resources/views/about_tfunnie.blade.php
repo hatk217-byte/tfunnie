@@ -1989,6 +1989,7 @@
                     <nav class="nav-links">
                         <a href="/about/khanhha" class="nav-link">WORK</a>
                         <a href="/about/tfunnie" class="nav-link active">LIFE</a>
+                        <a href="/odds" class="nav-link">ODDS</a>
                     </nav>
                 </header>
 
@@ -2332,7 +2333,7 @@
 
             <footer class="footer-raw-bottom">
                 <div class="footer-left-raw"><span>&copy; 2026 KhanhHa</span><span>&middot;</span><span>Based in Da Nang, Vietnam</span></div>
-                <div class="footer-right-raw"><a href="/about/khanhha">Work</a><a href="/about/tfunnie">Life</a></div>
+                <div class="footer-right-raw"><a href="/about/khanhha">Work</a><a href="/about/tfunnie">Life</a><a href="/odds">Odds</a></div>
             </footer>
         </main>
         <script>
