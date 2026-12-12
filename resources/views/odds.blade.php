@@ -122,6 +122,9 @@
             .nav-links {
                 gap: 20px;
             }
+            .odds-slide img {
+                object-fit: contain;
+            }
         }
     </style>
 </head>
