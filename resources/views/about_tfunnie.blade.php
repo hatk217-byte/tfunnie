@@ -699,7 +699,7 @@
             }
 
             .letter-body {
-                max-width: 68ch;
+                max-width: 100%;
                 margin: 0;
                 font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
                 font-size: 0.94rem;
