@@ -2607,7 +2607,7 @@
                         '<strong>Growth and engagement:</strong> Developed pitch materials and automated email journeys to support fundraising, user engagement, and retention.'
                     ],
                     outcomes: '<p>The platform gives users practical ways to improve how they think and make decisions. They can explore situations from different perspectives, analyse current events through mental models, and test their judgment with real-world scenarios.</p><p>The result is more than a place to consume information. It is a practical tool designed to help people <strong>think more clearly, consider different perspectives, and make better decisions.</strong></p>',
-                    collaborators: 'Strategy Analysis, AI Workflow Automation, Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'courseventure': {
                     brand: 'CourseVenture',
@@ -2625,7 +2625,7 @@
                         '<strong>Product positioning:</strong> Helped turn a complex platform model into a clear story that connects education, travel, real-world experiences, and AI.'
                     ],
                     outcomes: '<p>CourseVenture brings online learning and real-world experiences into one platform. Instructors have a simpler way to turn their knowledge into courses, students have more ways to learn, and operators have a structured way to manage everything that happens behind an offline experience.</p>',
-                    collaborators: 'Automation &amp; UX Flow, Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'fridayboard': {
                     brand: 'FRIDAYBOARD',
@@ -2641,7 +2641,7 @@
                         '<strong>Product story and fundraising:</strong> Helped shape the product positioning and pitch materials, presenting FRIDAYBOARD as more than a booking platform &mdash; connecting expert knowledge, AI, and real conversations in one experience.'
                     ],
                     outcomes: '<p>FRIDAYBOARD gives people more context before choosing an expert. Instead of relying only on profiles, users can ask questions, understand how an expert thinks, and decide whether they are the right fit before booking.</p><p>For experts, it creates a way to share their knowledge and demonstrate their value without having to personally handle every initial conversation.</p>',
-                    collaborators: 'Automation &amp; UX Flow, Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'kelbin': {
                     brand: 'Kelbin',
@@ -2658,7 +2658,7 @@
                         '<strong>Product communication:</strong> Contributed to pitch decks and product materials, turning technical features into a clearer story around website building, lead generation, and customer conversations.'
                     ],
                     outcomes: '<p>Kelbin turns a website into more than a collection of pages. AI can answer initial questions, lead qualification helps identify interested visitors, and business owners can step into conversations when human interaction is needed.</p><p>The result is a website that does more than present information. It helps businesses <strong>understand their visitors, respond at the right time, and turn interest into real conversations.</strong></p>',
-                    collaborators: 'Product Marketing &amp; UX QA'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'moatbrain': {
                     brand: 'MoatBrain',
@@ -2675,7 +2675,7 @@
                         '<strong>Product and data roadmap:</strong> Turned research into practical recommendations for what data and capabilities should be prioritised, how they fit into the product workflow, and what should be developed first.'
                     ],
                     outcomes: '<p>MoatBrain is designed to bring investment research, company analysis, personal investment reasoning, and ongoing monitoring into one connected experience.</p><p>Instead of simply giving users financial data or an AI-generated stock recommendation, the platform is designed to show the information behind an investment case, help users question their assumptions, monitor what changes over time, and learn from previous decisions.</p><p>The result is an AI investment tool that supports the full journey from <strong>research &rarr; analysis &rarr; decision &rarr; monitoring &rarr; learning.</strong></p>',
-                    collaborators: 'Product Research &amp; Data Strategy'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'private-holidays': {
                     brand: 'Vietnam Tour Operator',
@@ -2691,7 +2691,7 @@
                         '<strong>Branding and product communication:</strong> Developed product messaging, brand descriptions and social profiles around a clear proposition &mdash; personalised holidays, planned by locals and delivered by one team on the ground.'
                     ],
                     outcomes: '<p>Vietnam Tour Operator offers a more flexible and personal approach to travelling across Southeast Asia. Rather than adapting to a predetermined itinerary, travellers can shape their holidays around their preferences, with dedicated guides, drivers and local support throughout.</p><p>From a business perspective, the project establishes a more consistent foundation for pricing, product positioning and booking operations across four destinations, bringing local expertise and commercial strategy together under one unified travel offering.</p>',
-                    collaborators: 'Data Analysis &amp; Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'golf-passage': {
                     brand: 'The Golf Passage',
@@ -2707,7 +2707,7 @@
                         '<strong>Brand positioning and product communication:</strong> Developed a consistent Vietnam-wide positioning across brand messaging and social profiles, centred on championship golf courses, hosted and private experiences, and coordinated travel arrangements.'
                     ],
                     outcomes: '<p>The Golf Passage is designed to simplify golf travel in Vietnam through a more structured and transparent product offering. Golfers can choose between hosted and private passages, with courses, accommodation, tee times, caddies and private transfers arranged within a single experience.</p><p>From a business perspective, the project establishes a research-driven foundation for product differentiation, pricing validation, audience segmentation and market positioning, supporting more informed commercial decisions ahead of launch.</p>',
-                    collaborators: 'Data Analysis &amp; Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'cinevietnam': {
                     brand: 'CineVietnam',
@@ -2723,7 +2723,7 @@
                         '<strong>Technical documentation and development coordination:</strong> Translated QA findings into structured, evidence-based fix briefs, supported by screenshots and reproducible scenarios, enabling developers to address issues without disrupting existing functionality.'
                     ],
                     outcomes: '<p>CineVietnam provides a centralised destination for discovering Vietnamese cinema, connecting audiences with films, filmmakers, industry news and box office performance. Its bilingual approach makes Vietnamese cinema more accessible to both domestic and international audiences.</p><p>From a product perspective, the QA process established a clearer foundation for data integrity, content consistency and platform reliability. Identified issues were translated into actionable development requirements, supporting a more accurate and dependable platform for audiences and industry professionals.</p>',
-                    collaborators: 'Data Analysis &amp; Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 },
                 'vietnam-sourcing': {
                     brand: 'Vietnam Sourcing & Supply Network',
@@ -2738,7 +2738,7 @@
                         '<strong>Value proposition and brand communication:</strong> Developed concise, differentiated messaging for both brands, communicating supplier trust and specification-driven sourcing without unnecessary complexity.'
                     ],
                     outcomes: '<p>Vietnam Supplier Network and Tungsten Alloys establish a complementary approach to sourcing from Vietnam, addressing two fundamental buyer concerns: supplier reliability and product suitability.</p><p>From a commercial perspective, the project creates a foundation for broader supplier discovery while demonstrating the sourcing proposition through a focused product category. Together, the brands connect international buyer requirements with Vietnamese manufacturing capabilities through a clear, trust-led positioning.</p>',
-                    collaborators: 'Data Analysis &amp; Product Marketing'
+                    collaborators: 'Product &amp; Data Operations'
                 }
             };
             if (modal) {
