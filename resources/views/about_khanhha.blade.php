@@ -2270,11 +2270,11 @@
 
                                 <ul class="focus-projects">
                                     <li class="focus-project-item" data-case="recruitment-platforms" role="button"
-                                        tabindex="0" aria-label="Open case study: Niche Recruitment Marketplaces">
+                                        tabindex="0" aria-label="Open case study: Recruitment Marketplaces">
                                         <div class="focus-project-main">
                                             <span class="focus-project-num">01</span>
                                             <span class="focus-project-text">
-                                                <span class="focus-project-name">Niche Recruitment Marketplaces</span>
+                                                <span class="focus-project-name">Recruitment Marketplaces</span>
                                             </span>
                                         </div>
                                         <span class="focus-project-arrow" aria-hidden="true">&#8599;</span>
@@ -2583,7 +2583,7 @@
             const caseStudies = {
                 'recruitment-platforms': {
                     brand: 'Vieclamdulich, Tuyengiaovien & Getteachingjobs',
-                    title: 'Niche Recruitment Marketplaces',
+                    title: 'Recruitment Marketplaces',
                     subtitle: '',
                     metaLabel: 'Role',
                     problem: '<p>Recruitment is not just about reaching more people. It is also about building trust.</p><p>Employers need a simple way to post jobs and reach the right candidates. Candidates, on the other hand, need clear and reliable information before they feel confident applying.</p><p>The goal was to bring both sides together: build a strong pool of quality jobs for candidates while helping employers connect with qualified people.</p>',
