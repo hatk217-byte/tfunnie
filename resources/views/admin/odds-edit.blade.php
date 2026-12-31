@@ -193,6 +193,7 @@
         <h1>Odds Gallery</h1>
         <div class="actions">
             <a class="btn secondary" href="{{ route('admin.tfunnie.edit') }}">Letters</a>
+            <a class="btn secondary" href="{{ route('admin.wrap2026.edit') }}">2026 Archive</a>
             <a class="btn secondary" href="/odds" target="_blank" rel="noreferrer">Open /odds</a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
