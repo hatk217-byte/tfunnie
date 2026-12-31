@@ -309,6 +309,7 @@
         <h1>2026 Archive (<span id="visible-count">{{ $visibleCount }}</span> visible / <span id="total-count">{{ count($moments) }}</span> total)</h1>
         <div class="actions">
             <a class="btn secondary" href="{{ route('admin.tfunnie.edit') }}">TFUNNIE Letters</a>
+            <a class="btn secondary" href="{{ route('admin.constellation.edit') }}">Constellation</a>
             <a class="btn secondary" href="{{ route('admin.odds.edit') }}">Manage Odds</a>
             <a class="btn secondary" href="/about/tfunnie#wrap-2026" target="_blank" rel="noreferrer">Open page</a>
             <form method="POST" action="{{ route('admin.logout') }}">

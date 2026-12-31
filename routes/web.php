@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\SiteContent;
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\ConstellationController;
 use App\Http\Controllers\TfunnieContentController;
 use App\Http\Controllers\Wrap2026Controller;
 
@@ -55,6 +56,23 @@ Route::get('/wrap2026-media/{filename}', function (string $filename) {
     abort(404);
 });
 
+Route::get('/constellation-media/{filename}', function (string $filename) {
+    $safe = basename($filename);
+    $candidates = [
+        storage_path('app/public/constellation-media/' . $safe),
+        public_path('constellation-media/' . $safe),
+    ];
+    if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+        $candidates[] = rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/constellation-media/' . $safe;
+    }
+    foreach ($candidates as $path) {
+        if (is_file($path)) {
+            return response()->file($path);
+        }
+    }
+    abort(404);
+});
+
 Route::get('/family', function () {
     return redirect('/about/khanhha');
 });
@@ -72,8 +90,9 @@ Route::get('/about/tfunnie', function () {
     $record = SiteContent::where('slug', 'tfunnie-about')->first();
     $content = array_replace($defaults, $record?->payload ?? []);
     $wrapMoments = app(Wrap2026Controller::class)->getPublicMoments();
+    $constellationPhotos = app(ConstellationController::class)->getPublicPhotos();
 
-    return view('about_tfunnie', compact('content', 'wrapMoments'));
+    return view('about_tfunnie', compact('content', 'wrapMoments', 'constellationPhotos'));
 });
 
 
@@ -93,6 +112,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/wrap2026/move', [Wrap2026Controller::class, 'move'])->name('admin.wrap2026.move');
     Route::post('/admin/wrap2026/toggle', [Wrap2026Controller::class, 'toggleVisibility'])->name('admin.wrap2026.toggle');
     Route::post('/admin/wrap2026/delete', [Wrap2026Controller::class, 'destroy'])->name('admin.wrap2026.destroy');
+
+    Route::get('/admin/constellation', [ConstellationController::class, 'edit'])->name('admin.constellation.edit');
+    Route::post('/admin/constellation', [ConstellationController::class, 'store'])->name('admin.constellation.store');
+    Route::post('/admin/constellation/toggle', [ConstellationController::class, 'toggleVisibility'])->name('admin.constellation.toggle');
+    Route::post('/admin/constellation/delete', [ConstellationController::class, 'destroy'])->name('admin.constellation.destroy');
 
     Route::get('/admin/odds', function () {
         $record = SiteContent::where('slug', 'tfunnie-odds')->first();
