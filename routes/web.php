@@ -116,6 +116,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/constellation', [ConstellationController::class, 'edit'])->name('admin.constellation.edit');
     Route::post('/admin/constellation', [ConstellationController::class, 'store'])->name('admin.constellation.store');
     Route::post('/admin/constellation/toggle', [ConstellationController::class, 'toggleVisibility'])->name('admin.constellation.toggle');
+    Route::post('/admin/constellation/reorder', [ConstellationController::class, 'reorder'])->name('admin.constellation.reorder');
     Route::post('/admin/constellation/delete', [ConstellationController::class, 'destroy'])->name('admin.constellation.destroy');
 
     Route::get('/admin/odds', function () {

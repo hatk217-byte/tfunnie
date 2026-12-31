@@ -155,7 +155,32 @@
             background: #fcfaf7;
             display: flex;
             flex-direction: column;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+            cursor: grab;
+        }
+        .card.is-dragging {
+            opacity: 0.4;
+            transform: scale(0.97);
+        }
+        .card.is-drop-target {
+            outline: 2px solid #16794c;
+            outline-offset: 2px;
+        }
+        .top-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(15, 15, 18, 0.78);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .top-btn:hover {
+            background: #16794c;
         }
         .card.is-hidden {
             opacity: 0.52;
@@ -305,20 +330,21 @@
     </div>
 
     <div class="panel">
-        <h2>All Constellation Photos</h2>
+        <h2>All Constellation Photos <span class="hint" style="font-weight:400; margin-left:6px;">(kéo thả để đổi thứ tự hoặc bấm "Top" để đưa lên đầu)</span></h2>
         @if (empty($photos))
             <p class="hint">No photos yet. Upload or paste links above!</p>
         @else
-            <div class="grid">
+            <div class="grid" id="constellation-grid">
                 @foreach ($photos as $index => $photo)
                     @php
                         $num = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT);
                         $isHidden = !empty($photo['hidden']);
                     @endphp
-                    <div class="card {{ $isHidden ? 'is-hidden' : '' }}">
+                    <div class="card {{ $isHidden ? 'is-hidden' : '' }}" draggable="true" data-id="{{ $photo['id'] }}">
                         <div class="thumb">
                             <img src="{{ $photo['src'] ?? '' }}" alt="Photo {{ $num }}" loading="lazy" @if (!empty($photo['pos'])) style="object-position: {{ $photo['pos'] }};" @endif>
-                            <span class="thumb-badge">#{{ $num }}</span>
+                            <span class="thumb-badge" data-badge>#{{ $num }}</span>
+                            <button type="button" class="top-btn" data-move-top title="Đưa lên đầu">↑ Top</button>
                         </div>
                         <div class="card-foot">
                             <label class="switch-wrap" title="Show or hide on public page">
@@ -344,8 +370,84 @@
     (function () {
         const csrfToken = @json(csrf_token());
         const toggleUrl = @json(route('admin.constellation.toggle'));
+        const reorderUrl = @json(route('admin.constellation.reorder'));
         const visibleCountEl = document.getElementById('visible-count');
         const totalCountEl = document.getElementById('total-count');
+        const grid = document.getElementById('constellation-grid');
+
+        const refreshBadgesAndSave = async () => {
+            if (!grid) return;
+            const cards = Array.from(grid.querySelectorAll('.card'));
+            const ids = cards.map((card, idx) => {
+                const badge = card.querySelector('[data-badge]');
+                if (badge) badge.textContent = '#' + String(idx + 1).padStart(2, '0');
+                return card.dataset.id;
+            });
+            try {
+                await fetch(reorderUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ ids }),
+                });
+            } catch (e) {
+                alert('Không thể lưu thứ tự, vui lòng thử lại.');
+            }
+        };
+
+        if (grid) {
+            let draggedCard = null;
+
+            grid.addEventListener('dragstart', (e) => {
+                const card = e.target.closest('.card');
+                if (!card) return;
+                draggedCard = card;
+                card.classList.add('is-dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            grid.addEventListener('dragend', () => {
+                if (draggedCard) draggedCard.classList.remove('is-dragging');
+                grid.querySelectorAll('.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+                draggedCard = null;
+            });
+
+            grid.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const target = e.target.closest('.card');
+                if (!target || !draggedCard || target === draggedCard) return;
+                grid.querySelectorAll('.is-drop-target').forEach((el) => el.classList.remove('is-drop-target'));
+                target.classList.add('is-drop-target');
+            });
+
+            grid.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const target = e.target.closest('.card');
+                if (!target || !draggedCard || target === draggedCard) return;
+                const cards = Array.from(grid.querySelectorAll('.card'));
+                const draggedIdx = cards.indexOf(draggedCard);
+                const targetIdx = cards.indexOf(target);
+                if (draggedIdx < targetIdx) {
+                    target.after(draggedCard);
+                } else {
+                    target.before(draggedCard);
+                }
+                target.classList.remove('is-drop-target');
+                refreshBadgesAndSave();
+            });
+
+            grid.querySelectorAll('[data-move-top]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.card');
+                    if (!card) return;
+                    grid.prepend(card);
+                    refreshBadgesAndSave();
+                });
+            });
+        }
 
         document.querySelectorAll('.visibility-toggle').forEach((checkbox) => {
             checkbox.addEventListener('change', async () => {

@@ -16,6 +16,22 @@ class ConstellationController extends Controller
     public function defaults(): array
     {
         $items = [
+            ['src' => '/ich_hai.jpg'],
+            ['src' => '/hoang_nam.jpg'],
+            ['src' => '/constellation/01.jpg'],
+            ['src' => '/constellation/02.jpg'],
+            ['src' => '/constellation/03.jpg'],
+            ['src' => '/constellation/04.jpg'],
+            ['src' => '/constellation/05.jpg'],
+            ['src' => '/constellation/06.jpg'],
+            ['src' => '/constellation/07.jpg'],
+            ['src' => '/child_photo.jpg'],
+            ['src' => '/constellation/09.jpg'],
+            ['src' => '/constellation/10.jpg'],
+            ['src' => '/constellation/13.jpg'],
+            ['src' => '/constellation/16.jpg'],
+            ['src' => '/constellation/17.jpg'],
+            ['src' => '/constellation/18.jpg', 'pos' => 'center 20%'],
             ['src' => '/thanh_tinh.jpg'],
             ['src' => '/constellation/c1.jpg'],
             ['src' => '/constellation/c2.jpg'],
@@ -36,22 +52,6 @@ class ConstellationController extends Controller
             ['src' => '/constellation/c18.jpg'],
             ['src' => '/constellation/c19.jpg'],
             ['src' => '/constellation/c20.jpg'],
-            ['src' => '/ich_hai.jpg'],
-            ['src' => '/hoang_nam.jpg'],
-            ['src' => '/constellation/01.jpg'],
-            ['src' => '/constellation/02.jpg'],
-            ['src' => '/constellation/03.jpg'],
-            ['src' => '/constellation/04.jpg'],
-            ['src' => '/constellation/05.jpg'],
-            ['src' => '/constellation/06.jpg'],
-            ['src' => '/constellation/07.jpg'],
-            ['src' => '/child_photo.jpg'],
-            ['src' => '/constellation/09.jpg'],
-            ['src' => '/constellation/10.jpg'],
-            ['src' => '/constellation/13.jpg'],
-            ['src' => '/constellation/16.jpg'],
-            ['src' => '/constellation/17.jpg'],
-            ['src' => '/constellation/18.jpg', 'pos' => 'center 20%'],
         ];
 
         return array_map(function (array $item, int $idx): array {
@@ -215,6 +215,37 @@ class ConstellationController extends Controller
         return $request->expectsJson()
             ? response()->json(['ok' => false], 404)
             : redirect()->route('admin.constellation.edit')->with('status', 'Photo not found.');
+    }
+
+    public function reorder(Request $request): JsonResponse
+    {
+        $request->validate([
+            'ids' => ['required', 'array'],
+            'ids.*' => ['string'],
+        ]);
+
+        $photos = $this->getPhotos();
+        $byId = [];
+        foreach ($photos as $photo) {
+            if (!empty($photo['id'])) {
+                $byId[$photo['id']] = $photo;
+            }
+        }
+
+        $ordered = [];
+        foreach ($request->input('ids') as $id) {
+            if (isset($byId[$id])) {
+                $ordered[] = $byId[$id];
+                unset($byId[$id]);
+            }
+        }
+        foreach ($byId as $remaining) {
+            $ordered[] = $remaining;
+        }
+
+        $this->savePhotos($ordered);
+
+        return response()->json(['ok' => true]);
     }
 
     public function destroy(Request $request): RedirectResponse
