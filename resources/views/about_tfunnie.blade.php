@@ -2078,6 +2078,14 @@
                             <div class="note-card reveal-on-scroll">
                                 <div class="note-header">
                                     <span class="note-author">anonymous</span>
+                                    <span class="note-years">10 years together</span>
+                                </div>
+                                <p class="note-content">"Ha’s favorite thing is a spoon. If she had to pick an object, she’d pick a spoon, and if it’s Hoang Nam’s spoon, she’d love it even more =)))<br><br>She used to see those FB posts saying that sharing a picture of a spoon would bring you good luck before exams. So ever since she was little, spoons have kinda been her lucky charm. But that doesn’t mean you should get her a spoon as a gift, she’ll hit you"</p>
+                            </div>
+
+                            <div class="note-card reveal-on-scroll delay-100">
+                                <div class="note-header">
+                                    <span class="note-author">anonymous</span>
                                     <span class="note-years">13 years together</span>
                                 </div>
                                 <p class="note-content">"Overthink a lot n quite sensitive, but... you warm my heart n light my life. U treat me like this friendship is the last thing that u'd hold on to if this sheech world were ending. luv ya mah homie"</p>
