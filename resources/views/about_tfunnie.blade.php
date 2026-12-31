@@ -26,6 +26,8 @@
 
             html {
                 background-color: #07080b;
+                overflow-x: clip;
+                width: 100%;
             }
 
             html,
@@ -36,10 +38,12 @@
 
             body {
                 margin: 0;
+                width: 100%;
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 background: #07080b;
                 color: #ffffff;
                 overflow-x: clip;
+                touch-action: pan-y;
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
             }
@@ -562,6 +566,8 @@
                 padding: 24px 0 0;
                 border-top: 1px solid rgba(255, 255, 255, 0.14);
                 background: transparent;
+                min-width: 0;
+                max-width: 100%;
             }
 
             .capsule-input-label {
@@ -625,11 +631,15 @@
 
             .capsule-results {
                 width: 100%;
+                max-width: 100%;
+                min-width: 0;
                 margin-top: 32px;
             }
 
             #capsule-feedback {
                 width: 100%;
+                max-width: 100%;
+                min-width: 0;
             }
 
             .letter-empty {
@@ -647,6 +657,7 @@
                 position: relative;
                 overflow: hidden;
                 width: 100%;
+                max-width: 100%;
                 border-radius: 16px;
                 background: radial-gradient(ellipse 80% 50% at 85% 10%, rgba(28, 36, 48, 0.5) 0%, #0d1016 70%, #090b0f 100%);
                 border: 1px solid rgba(255, 255, 255, 0.12);
@@ -680,9 +691,10 @@
 
             .letter-meta {
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 justify-content: space-between;
-                gap: 16px;
+                gap: 8px 16px;
                 padding-bottom: 18px;
                 margin-bottom: 24px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -707,6 +719,8 @@
                 line-height: 1.85;
                 color: rgba(255, 255, 255, 0.84);
                 text-align: left;
+                overflow-wrap: anywhere;
+                word-break: break-word;
             }
 
             .letter-body p { margin: 0; }
@@ -1871,7 +1885,7 @@
                 .capsule-inner,
                 .love-notes-layout,
                 .numerology-layout {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: minmax(0, 1fr);
                     gap: 36px;
                 }
 
