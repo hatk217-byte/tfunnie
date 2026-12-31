@@ -224,7 +224,7 @@ class Wrap2026Controller extends Controller
         return redirect()->route('admin.wrap2026.edit')->with('status', 'Reordered moments.');
     }
 
-    public function toggleVisibility(Request $request): RedirectResponse
+    public function toggleVisibility(Request $request): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $request->validate([
             'id' => ['required', 'string'],
@@ -241,6 +241,16 @@ class Wrap2026Controller extends Controller
             $isNowHidden = empty($moment['hidden']);
             $moments[$idx]['hidden'] = $isNowHidden;
             $this->saveMoments($moments);
+
+            if ($request->expectsJson()) {
+                $visibleCount = count(array_filter($moments, fn ($m) => empty($m['hidden'])));
+                return response()->json([
+                    'ok' => true,
+                    'hidden' => $isNowHidden,
+                    'visibleCount' => $visibleCount,
+                    'totalCount' => count($moments),
+                ]);
+            }
 
             $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
             $label = $isNowHidden ? "Hidden moment #{$num}." : "Shown moment #{$num}.";

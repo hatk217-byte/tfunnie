@@ -179,6 +179,59 @@
             background: #f3e8d8;
             color: #7a4b14;
         }
+        .status-pill.is-none {
+            display: none;
+        }
+        .switch-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            margin-right: 4px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            background: #d3cbc0;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+        .switch input:checked + .switch-slider {
+            background: #16794c;
+        }
+        .switch input:checked + .switch-slider::before {
+            transform: translateX(18px);
+        }
+        .switch input:disabled + .switch-slider {
+            opacity: 0.6;
+        }
         .moment-media {
             position: relative;
             width: 180px;
@@ -253,7 +306,7 @@
         $visibleCount = count(array_filter($moments, fn ($m) => empty($m['hidden'])));
     @endphp
     <div class="topbar">
-        <h1>2026 Archive ({{ $visibleCount }} visible / {{ count($moments) }} total)</h1>
+        <h1>2026 Archive (<span id="visible-count">{{ $visibleCount }}</span> visible / <span id="total-count">{{ count($moments) }}</span> total)</h1>
         <div class="actions">
             <a class="btn secondary" href="{{ route('admin.tfunnie.edit') }}">TFUNNIE Letters</a>
             <a class="btn secondary" href="{{ route('admin.odds.edit') }}">Manage Odds</a>
@@ -349,16 +402,16 @@
                             <div class="moment-head">
                                 <div class="moment-title">
                                     Moment {{ $num }}
-                                    @if ($isHidden)
-                                        <span class="status-pill">Hidden</span>
-                                    @endif
+                                    <span class="status-pill {{ $isHidden ? '' : 'is-none' }}" data-hidden-pill>Hidden</span>
                                 </div>
                                 <div class="moment-tools">
-                                    <form method="POST" action="{{ route('admin.wrap2026.toggle') }}">
-                                        @csrf
-                                        <input type="hidden" name="id" value="{{ $moment['id'] }}">
-                                        <button class="btn secondary small" type="submit">{{ $isHidden ? 'Show' : 'Hide' }}</button>
-                                    </form>
+                                    <label class="switch-wrap" title="Show or hide on public page">
+                                        <span class="switch">
+                                            <input type="checkbox" class="visibility-toggle" data-id="{{ $moment['id'] }}" @checked(!$isHidden)>
+                                            <span class="switch-slider"></span>
+                                        </span>
+                                        <span data-switch-label>{{ $isHidden ? 'Hidden' : 'Visible' }}</span>
+                                    </label>
                                     @if ($index > 0)
                                         <form method="POST" action="{{ route('admin.wrap2026.move') }}">
                                             @csrf
@@ -425,5 +478,54 @@
         @endif
     </div>
 </div>
+<script>
+    (function () {
+        const csrfToken = @json(csrf_token());
+        const toggleUrl = @json(route('admin.wrap2026.toggle'));
+        const visibleCountEl = document.getElementById('visible-count');
+        const totalCountEl = document.getElementById('total-count');
+
+        document.querySelectorAll('.visibility-toggle').forEach((checkbox) => {
+            checkbox.addEventListener('change', async () => {
+                const card = checkbox.closest('.moment-card');
+                const pill = card?.querySelector('[data-hidden-pill]');
+                const label = checkbox.closest('.switch-wrap')?.querySelector('[data-switch-label]');
+                const id = checkbox.dataset.id;
+
+                checkbox.disabled = true;
+                try {
+                    const res = await fetch(toggleUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: JSON.stringify({ id }),
+                    });
+                    if (!res.ok) throw new Error('Request failed');
+                    const data = await res.json();
+                    const isHidden = Boolean(data.hidden);
+
+                    checkbox.checked = !isHidden;
+                    card?.classList.toggle('is-hidden', isHidden);
+                    pill?.classList.toggle('is-none', !isHidden);
+                    if (label) label.textContent = isHidden ? 'Hidden' : 'Visible';
+                    if (visibleCountEl && typeof data.visibleCount === 'number') {
+                        visibleCountEl.textContent = String(data.visibleCount);
+                    }
+                    if (totalCountEl && typeof data.totalCount === 'number') {
+                        totalCountEl.textContent = String(data.totalCount);
+                    }
+                } catch (e) {
+                    checkbox.checked = !checkbox.checked;
+                    alert('Không thể cập nhật trạng thái, vui lòng thử lại.');
+                } finally {
+                    checkbox.disabled = false;
+                }
+            });
+        });
+    })();
+</script>
 </body>
 </html>
