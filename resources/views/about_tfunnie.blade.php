@@ -848,6 +848,7 @@
 
             .friend-marquee-group {
                 display: flex;
+                flex-shrink: 0;
                 align-items: center;
                 gap: 22px;
                 padding-right: 22px;
