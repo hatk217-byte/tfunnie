@@ -71,7 +71,7 @@ Route::get('/about/tfunnie', function () {
     $defaults = app(TfunnieContentController::class)->defaults();
     $record = SiteContent::where('slug', 'tfunnie-about')->first();
     $content = array_replace($defaults, $record?->payload ?? []);
-    $wrapMoments = app(Wrap2026Controller::class)->getMoments();
+    $wrapMoments = app(Wrap2026Controller::class)->getPublicMoments();
 
     return view('about_tfunnie', compact('content', 'wrapMoments'));
 });
@@ -91,6 +91,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/wrap2026', [Wrap2026Controller::class, 'store'])->name('admin.wrap2026.store');
     Route::post('/admin/wrap2026/update', [Wrap2026Controller::class, 'update'])->name('admin.wrap2026.update');
     Route::post('/admin/wrap2026/move', [Wrap2026Controller::class, 'move'])->name('admin.wrap2026.move');
+    Route::post('/admin/wrap2026/toggle', [Wrap2026Controller::class, 'toggleVisibility'])->name('admin.wrap2026.toggle');
     Route::post('/admin/wrap2026/delete', [Wrap2026Controller::class, 'destroy'])->name('admin.wrap2026.destroy');
 
     Route::get('/admin/odds', function () {

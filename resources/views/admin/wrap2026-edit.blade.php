@@ -162,6 +162,23 @@
             background: #fcfaf7;
             align-items: start;
         }
+        .moment-card.is-hidden {
+            opacity: 0.62;
+            border-style: dashed;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-left: 8px;
+            background: #f3e8d8;
+            color: #7a4b14;
+        }
         .moment-media {
             position: relative;
             width: 180px;
@@ -232,8 +249,11 @@
 </head>
 <body>
 <div class="wrap">
+    @php
+        $visibleCount = count(array_filter($moments, fn ($m) => empty($m['hidden'])));
+    @endphp
     <div class="topbar">
-        <h1>2026 Archive ({{ count($moments) }} moments)</h1>
+        <h1>2026 Archive ({{ $visibleCount }} visible / {{ count($moments) }} total)</h1>
         <div class="actions">
             <a class="btn secondary" href="{{ route('admin.tfunnie.edit') }}">TFUNNIE Letters</a>
             <a class="btn secondary" href="{{ route('admin.odds.edit') }}">Manage Odds</a>
@@ -313,8 +333,9 @@
                         $total = str_pad((string) count($moments), 2, '0', STR_PAD_LEFT);
                         $isVideo = ($moment['type'] ?? 'image') === 'video';
                         $isContain = ($moment['fit'] ?? 'cover') === 'contain';
+                        $isHidden = !empty($moment['hidden']);
                     @endphp
-                    <div class="moment-card">
+                    <div class="moment-card {{ $isHidden ? 'is-hidden' : '' }}">
                         <div class="moment-media {{ $isContain ? 'is-contain' : '' }}" @if (!empty($moment['bg'])) style="background: {{ $moment['bg'] }};" @endif>
                             @if ($isVideo)
                                 <video src="{{ $moment['video'] ?? '' }}" muted loop playsinline controls preload="metadata"></video>
@@ -326,8 +347,18 @@
 
                         <div>
                             <div class="moment-head">
-                                <div class="moment-title">Moment {{ $num }}</div>
+                                <div class="moment-title">
+                                    Moment {{ $num }}
+                                    @if ($isHidden)
+                                        <span class="status-pill">Hidden</span>
+                                    @endif
+                                </div>
                                 <div class="moment-tools">
+                                    <form method="POST" action="{{ route('admin.wrap2026.toggle') }}">
+                                        @csrf
+                                        <input type="hidden" name="id" value="{{ $moment['id'] }}">
+                                        <button class="btn secondary small" type="submit">{{ $isHidden ? 'Show' : 'Hide' }}</button>
+                                    </form>
                                     @if ($index > 0)
                                         <form method="POST" action="{{ route('admin.wrap2026.move') }}">
                                             @csrf

@@ -59,6 +59,14 @@ class Wrap2026Controller extends Controller
         return array_values($record->payload['moments']);
     }
 
+    public function getPublicMoments(): array
+    {
+        return array_values(array_filter(
+            $this->getMoments(),
+            fn (array $m) => empty($m['hidden'])
+        ));
+    }
+
     private function saveMoments(array $moments): void
     {
         SiteContent::updateOrCreate(
@@ -214,6 +222,33 @@ class Wrap2026Controller extends Controller
         }
 
         return redirect()->route('admin.wrap2026.edit')->with('status', 'Reordered moments.');
+    }
+
+    public function toggleVisibility(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'id' => ['required', 'string'],
+        ]);
+
+        $id = $request->input('id');
+        $moments = $this->getMoments();
+
+        foreach ($moments as $idx => $moment) {
+            if (($moment['id'] ?? null) !== $id) {
+                continue;
+            }
+
+            $isNowHidden = empty($moment['hidden']);
+            $moments[$idx]['hidden'] = $isNowHidden;
+            $this->saveMoments($moments);
+
+            $num = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+            $label = $isNowHidden ? "Hidden moment #{$num}." : "Shown moment #{$num}.";
+
+            return redirect()->route('admin.wrap2026.edit')->with('status', $label);
+        }
+
+        return redirect()->route('admin.wrap2026.edit')->with('status', 'Moment not found.');
     }
 
     public function destroy(Request $request): RedirectResponse
