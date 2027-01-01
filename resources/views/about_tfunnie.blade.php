@@ -2101,6 +2101,13 @@
                             <div class="note-card reveal-on-scroll delay-100">
                                 <div class="note-header">
                                     <span class="note-author">anonymous</span>
+                                </div>
+                                <p class="note-content">"“Are you doing okay? Everything good?” These are probably the questions Chi Ha asks me the most after giving me tasks that are literally a piece of cake. And every time she checks in on me like that, I feel soo guilty 🫣. The tasks she gives me are actually super easy, I’m just lazy and end up missing deadlines. Instead of chasing me up, she keeps checking if I’m doing okay, which makes me feel even guiltier (sooo sorry 🥹). I swear I’ll work on my procrastination habits!! But I really love how sweet and caring you are 😘<br><br>WORK LESS!!! WORK LESS!!! WORK LESS!!! (Important things need to be said 3 times). I swear you’re such a workaholic. You even ended up in the hospital with dengue. I always see you drowning in work, and even if it’s sth you love doing, pls make more time for yourself toooo 😘😘"</p>
+                            </div>
+
+                            <div class="note-card reveal-on-scroll delay-200">
+                                <div class="note-header">
+                                    <span class="note-author">anonymous</span>
                                     <span class="note-years">13 years together</span>
                                 </div>
                                 <p class="note-content">"Overthink a lot n quite sensitive, but... you warm my heart n light my life. U treat me like this friendship is the last thing that u'd hold on to if this sheech world were ending. luv ya mah homie"</p>
